@@ -4,18 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Meow Paw — Minecraft 服务器桌面管理客户端</title>
-<meta name="description" content="Meow Paw 是原生桌面客户端形态的 Minecraft 服务器管理工具：自研 X25519 + AES-GCM 端到端加密协议，直连服务器上的 RMSC 常驻进程。无需部署 Web 面板，无需开放面板端口。">
+<meta name="description" content="Meow Paw 是原生桌面客户端形态的 Minecraft 服务器管理工具：安装、输入密码，剩下的一条自建加密通道替你处理。无需部署 Web 面板，无需申请证书。">
 <meta name="theme-color" content="#FAF8F6">
 <style>
 /* ============================================================
-   Meow Paw · 官网 v2 — 纸与莓（Paper & Berry）
-   纸感底色 / 墨色两级 / 1px 发丝线 / 单一莓色点缀 / 零渐变 / 零 emoji / 零 JS
+   Meow Paw · 官网 v3 — 纸与玫瑰（Paper & Rose）
+   纸感底色 / 墨色两级 / 1px 发丝线 / 单一玫瑰粉点缀 / 零渐变 / 零 emoji
    ============================================================ */
 :root{
   --paper:#FAF8F6; --surface:#FFFFFF;
+  --hero-bg:#F6EDF1;
   --line:#E7E2DC; --line-strong:#D5CFC7;
   --ink:#201D1A; --ink-2:#6E675F;
-  --accent:#A62E5C; --accent-deep:#8C2450;
+  --accent:#D6557F; --accent-deep:#B23A63; --accent-soft:#FBE9F0;
   --term-bg:#232022; --term-fg:#EDE9E3; --term-dim:#A39B92;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -33,12 +34,12 @@ a:hover{color:var(--accent-deep)}
 
 /* ---------- 顶栏 ---------- */
 header.top{
-  position:sticky;top:0;z-index:50;background:var(--paper);
+  position:sticky;top:0;z-index:50;background:var(--hero-bg);
   border-bottom:1px solid var(--line);
 }
 .top-in{display:flex;align-items:center;height:60px;gap:36px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:16.5px;color:var(--ink)}
-.brand svg{width:17px;height:17px;color:var(--accent)}
+.brand img{width:22px;height:22px;border-radius:5px}
 nav{display:flex;gap:26px;margin-left:12px}
 nav a{font-size:13.5px;color:var(--ink-2);font-weight:500}
 nav a:hover{color:var(--ink)}
@@ -48,42 +49,37 @@ nav a:hover{color:var(--ink)}
 @media(max-width:760px){nav{display:none}}
 
 /* ---------- Hero ---------- */
-.hero{border-bottom:1px solid var(--line)}
-.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;padding:88px 0 72px;align-items:center}
+.hero{background:var(--hero-bg);border-bottom:1px solid var(--line)}
+.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;padding:84px 0 72px;align-items:center}
 @media(max-width:960px){.hero-in{grid-template-columns:1fr;gap:44px;padding:64px 0 56px}}
-.kicker{font-size:11px;letter-spacing:.24em;color:var(--accent);font-weight:600;text-transform:uppercase}
-.hero h1{font-size:clamp(34px,4.6vw,56px);font-weight:750;letter-spacing:-.02em;line-height:1.16;margin-top:18px}
-.hero .sub{margin-top:20px;font-size:15.5px;color:var(--ink-2);max-width:480px}
+
+.wordmark h1{
+  font-family:"Cascadia Code","Cascadia Mono","JetBrains Mono",Consolas,monospace;
+  font-size:clamp(46px,6.4vw,76px);font-weight:750;letter-spacing:-.03em;
+  line-height:1.05;white-space:nowrap;margin-top:8px;
+}
+.caret{display:inline-block;width:2px;height:.92em;background:var(--ink);
+  vertical-align:-.1em;margin-left:.06em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.caret{animation:none}}
+
+/* Hero 右：正片叠底大 Logo */
+.hero-logo{display:flex;align-items:center;justify-content:center}
+.hero-logo img{
+  width:min(100%,380px);height:auto;
+  mix-blend-mode:multiply;
+}
+@media(max-width:960px){.hero-logo img{width:min(64vw,300px)}}
+
+.tagline{margin-top:18px;font-size:clamp(20px,2.4vw,28px);font-weight:650;letter-spacing:-.01em;line-height:1.35}
+.hero .sub{margin-top:16px;font-size:15.5px;color:var(--ink-2);max-width:500px}
 .hero .sub b{color:var(--ink);font-weight:600}
-.hero-btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero-btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;border-radius:5px;padding:11px 24px}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.primary:hover{background:var(--accent-deep)}
 .btn.ghost{border:1px solid var(--line-strong);color:var(--ink);background:var(--surface)}
 .btn.ghost:hover{border-color:var(--ink-2)}
-
-/* Hero 右：握手记录（真实协议） */
-.proto{border:1px solid var(--line);background:var(--surface);border-radius:8px;overflow:hidden;
-  box-shadow:0 1px 2px rgba(32,29,26,.04)}
-.proto-head{display:flex;align-items:center;justify-content:space-between;
-  padding:11px 16px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink-2)}
-.proto-head b{color:var(--ink);font-weight:600;letter-spacing:.04em}
-.proto-body{padding:18px 18px 14px;font-size:12.5px;line-height:2.05}
-.proto-body .ln{display:flex;gap:12px;white-space:nowrap}
-.proto-body .dir{color:var(--accent);font-weight:600;min-width:26px}
-.proto-body .dim{color:var(--ink-2)}
-.proto-body .cm{color:var(--ink-2);border-left:2px solid var(--line-strong);padding-left:10px}
-.proto-note{border-top:1px solid var(--line);padding:10px 16px;font-size:11.5px;color:var(--ink-2)}
-
-/* ---------- 数字条 ---------- */
-.facts{border-bottom:1px solid var(--line)}
-.facts-in{display:grid;grid-template-columns:repeat(4,1fr)}
-@media(max-width:860px){.facts-in{grid-template-columns:repeat(2,1fr)}}
-.fact{padding:26px 24px;border-right:1px solid var(--line)}
-.fact:last-child{border-right:none}
-.fact b{display:block;font-size:19px;font-weight:650;letter-spacing:-.01em}
-.fact span{font-size:12.5px;color:var(--ink-2)}
-.fact b em{font-style:normal;color:var(--accent)}
 
 /* ---------- 区块通用 ---------- */
 section.block{border-bottom:1px solid var(--line);padding:88px 0}
@@ -137,50 +133,7 @@ section.block{border-bottom:1px solid var(--line);padding:88px 0}
 .step .n{font-size:11px;color:var(--accent);letter-spacing:.18em;font-weight:600}
 .step h3{font-size:15.5px;font-weight:650;margin-top:8px}
 .step p{font-size:12.5px;color:var(--ink-2);margin-top:8px}
-.step code{font-family:"Cascadia Code",Consolas,monospace;font-size:11.5px;color:var(--ink);
-  background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
-.wire{margin-top:20px;border:1px solid var(--line);background:var(--surface);border-radius:8px;overflow:hidden}
-.wire-head{padding:10px 16px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--ink-2)}
-.wire-body{padding:16px;font-size:12.5px;line-height:1.9;overflow-x:auto;white-space:nowrap}
-.wire-body .f{color:var(--ink-2)}
-.wire-body .k{color:var(--ink);font-weight:600}
-.wire-body .a{color:var(--accent);font-weight:600}
-
-/* ---------- 控制台 ---------- */
-.console-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;margin-top:48px;align-items:start}
-@media(max-width:920px){.console-grid{grid-template-columns:1fr}}
-.term{background:var(--term-bg);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(32,29,26,.12)}
-.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(237,233,227,.12)}
-.term-bar i{width:9px;height:9px;border-radius:50%;background:rgba(237,233,227,.22)}
-.term-bar span{margin-left:auto;font-size:11px;color:var(--term-dim)}
-.term-body{padding:18px 20px 20px;font-family:"Cascadia Code","Cascadia Mono",Consolas,monospace;
-  font-size:12.5px;line-height:2.05;color:var(--term-fg)}
-.term-body .p{color:#E8A0BC}
-.term-body .cmd{color:var(--term-fg)}
-.term-body .out{color:var(--term-dim)}
-.term-body .ok{color:#B9C9A8}
-.cursor{display:inline-block;width:7px;height:14px;background:#E8A0BC;vertical-align:-2px;
-  animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.cursor{animation:none}}
-.con-list{list-style:none}
-.con-list li{padding:16px 0;border-top:1px solid var(--line)}
-.con-list li:first-child{border-top:none;padding-top:4px}
-.con-list b{font-size:14.5px;font-weight:650}
-.con-list p{font-size:13px;color:var(--ink-2);margin-top:6px}
-.con-list .badge{margin-left:8px;vertical-align:2px}
-
-/* ---------- 04 对比表 ---------- */
-.tbl-wrap{margin-top:48px;border:1px solid var(--line);background:var(--surface);overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
-th,td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-thead th{font-size:12px;letter-spacing:.06em;color:var(--ink-2);font-weight:600;border-bottom:1px solid var(--line-strong)}
-tbody tr:last-child td{border-bottom:none}
-td.us{border-left:1px solid var(--line);border-right:1px solid var(--line);background:var(--paper);font-weight:500}
-thead th.us{background:var(--paper);color:var(--accent)}
-.yes{color:var(--accent);font-weight:650}
-.no2{color:var(--ink-2)}
-.tbl-note{margin-top:14px;font-size:12px;color:var(--ink-2);line-height:1.8}
+.sec-note{margin-top:18px;font-size:12px;color:var(--ink-2)}
 
 /* ---------- 05 下载 ---------- */
 .dl{text-align:center}
@@ -192,10 +145,9 @@ thead th.us{background:var(--paper);color:var(--accent)}
 /* ---------- 页脚 ---------- */
 footer{padding:34px 0 40px}
 .foot-in{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
-.foot-in svg{width:15px;height:15px;color:var(--accent)}
+.foot-in img{width:18px;height:18px;border-radius:4px}
 .foot-in .sep{color:var(--line-strong);margin:0 4px}
 .meow{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
-.meow svg{width:12px;height:12px;color:var(--accent)}
 .meow b{color:var(--accent);font-weight:600}
 </style>
 </head>
@@ -205,13 +157,12 @@ footer{padding:34px 0 40px}
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#top">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.4" ry="3.6"/><ellipse cx="5.6" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.4" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="18.4" cy="11" rx="1.9" ry="2.5"/></svg>
+      <img src="MeowPawLogo.png" alt="Meow Paw Logo">
       Meow Paw</a>
     <nav>
       <a href="#why">差异</a>
       <a href="#features">特性</a>
       <a href="#security">安全</a>
-      <a href="#compare">对比</a>
     </nav>
     <a class="top-cta" href="#download">获取早期版本</a>
   </div>
@@ -221,57 +172,40 @@ footer{padding:34px 0 40px}
 <section class="hero" id="top">
   <div class="wrap hero-in">
     <div>
-      <div class="kicker mono">Minecraft Server Management · Native Client</div>
-      <h1>服务器管理，<br>从浏览器里拿出来。</h1>
+      <div class="wordmark">
+        <h1><span id="tw"></span><span class="caret" id="caret"></span></h1>
+      </div>
+      <p class="tagline">服务器管理，从浏览器里拿出来。</p>
       <p class="sub">Meow Paw 是原生桌面客户端，直连服务器上的 <b>RMSC</b> 常驻进程。
-        无需部署 Web 面板，无需开放面板端口，无需申请证书——
-        一条自研端到端加密通道，就是你和服务器之间的全部。</p>
+        无需部署 Web 面板，无需申请证书——
+        一条自建加密通道，就是你和服务器之间的全部。</p>
       <div class="hero-btns">
         <a class="btn primary" href="#download">获取早期版本</a>
-        <a class="btn ghost" href="#security">查看握手协议</a>
+        <a class="btn ghost" href="#why">了解不同之处</a>
       </div>
     </div>
-    <div class="proto">
-      <div class="proto-head mono"><b>连接建立 · 握手记录</b><span>rmc / control</span></div>
-      <div class="proto-body mono">
-        <div class="ln"><span class="dir">C→S</span><span>X25519 公钥 32B ‖ nonce 32B</span></div>
-        <div class="ln"><span class="dir">S→C</span><span>公钥 ‖ nonce ‖ HMAC<span class="dim">(time_psk, RMS‖…)</span></span></div>
-        <div class="ln"><span class="dir">C→S</span><span>HMAC<span class="dim">(time_psk, CLI‖…)</span>　<span class="dim">← 双向验签</span></span></div>
-        <div class="ln"><span class="dim">──</span><span class="dim">X25519 ECDH → HKDF(DH, PSK) → 会话密钥</span></div>
-        <div class="ln"><span class="dir">C⇄S</span><span>AES-GCM 帧：nonce 12B ‖ ct ‖ tag 16B</span></div>
-        <div class="ln"><span class="dim">──</span><span class="dim">AAD = 方向 ‖ 序号　<span>防重放 · 防乱序 · 防篡改</span></span></div>
-      </div>
-      <div class="proto-note">30 秒滚动 PSK 派生自本地口令 · 密码永不出你的键盘</div>
+    <div class="hero-logo">
+      <img src="MeowPawLogo.png" alt="Meow Paw Logo">
     </div>
   </div>
 </section>
 
-<!-- ================= 数字条 ================= -->
-<div class="facts">
-  <div class="wrap facts-in">
-    <div class="fact"><b class="mono"><em>0</em> 个面板端口</b><span>客户端直连，服务器不开新口</span></div>
-    <div class="fact"><b class="mono">X25519 + AES-GCM</b><span>自研端到端加密协议</span></div>
-    <div class="fact"><b class="mono">PBKDF2 ×200,000</b><span>口令本地派生，永不上传</span></div>
-    <div class="fact"><b class="mono">30s 滚动 PSK</b><span>TOTP 式时效密钥，抓包也无法重放</span></div>
-  </div>
-</div>
-
 <!-- ================= 01 差异 ================= -->
 <section class="block" id="why">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">01 — 差异</span><h2>不是更好的面板。<br>是不再需要面板。</h2></div>
-    <p class="sec-lead">现有服务器管理工具都在改进 Web 面板：更快的面板、更好看的面板、容器化的面板。
-      Meow Paw 换了一条路——把管理带回桌面端，把"面板"这个攻击面从架构里删掉。</p>
+    <div class="sec-head"><span class="sec-no mono">01 — 差异</span><h2>不是更好的面板。<br>是另一种选择。</h2></div>
+    <p class="sec-lead">Web 面板胜在随时随地打开浏览器就能用。Meow Paw 则面向另一类腐竹：
+      希望管理工具常驻桌面、像本地软件一样跟手，服务器上少装一样东西、少维护一个服务。</p>
     <div class="vs">
       <div class="vs-col">
         <div class="tag mono">WEB 面板 · 现有方案</div>
         <h3>浏览器 → 面板 → 服务器</h3>
         <div class="flow mono">浏览器 → HTTPS → <b>面板服务 + 数据库</b> → 服务器进程</div>
         <ul>
-          <li>需要在服务器上部署面板、数据库与守护进程</li>
-          <li>面板端口暴露公网，成为持续维护的攻击面</li>
-          <li>证书申请、续期、反代配置是长期成本</li>
-          <li>传输加密止于面板——面板可见全部明文与凭据</li>
+          <li>打开浏览器就能用，换设备无需安装</li>
+          <li>需要在服务器上部署并长期维护面板与数据库</li>
+          <li>面板端口、证书续期是持续的运维项</li>
+          <li>传输加密止于面板，面板可见全部管理数据</li>
         </ul>
       </div>
       <div class="vs-col us">
@@ -279,9 +213,9 @@ footer{padding:34px 0 40px}
         <h3>桌面客户端 → 服务器</h3>
         <div class="flow mono">Meow Paw → <span class="enc">端到端加密</span> → <b>RMSC 单进程</b> → 服务器进程</div>
         <ul>
+          <li>桌面客户端随开随用，操作跟手、可离线待命</li>
           <li>服务器上只多一个 RMSC 常驻进程，无面板无数据库</li>
-          <li>复用既有端口，不为管理额外开口</li>
-          <li>无证书依赖——加密内建于协议，不外包给 TLS</li>
+          <li>无证书依赖——加密内建于连接本身，不外包给 TLS</li>
           <li>加密止于你的设备与服务器，中间没有第三点</li>
         </ul>
       </div>
@@ -292,28 +226,36 @@ footer{padding:34px 0 40px}
 <!-- ================= 02 特性 ================= -->
 <section class="block" id="features">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">02 — 特性</span><h2>为长期运维设计的工具面</h2></div>
-    <p class="sec-lead">工作台覆盖控制台、文件、性能、权限与设备管理。每项能力都标注真实状态——
-      独立开发，进度公开，不做期货宣传。</p>
+    <div class="sec-head"><span class="sec-no mono">02 — 特性</span><h2>管服务器，也可以很享受</h2></div>
+    <p class="sec-lead">从日常操作到深度运维，每一项都冲着「少敲几个字、少开几个窗口」去设计。</p>
     <div class="feats">
       <div class="feat"><span class="no mono">01</span><h3>远程控制台</h3>
-        <p>登录后单独协商控制台密钥，数据流与控制指令物理隔离；stdin / stdout 实时直达。</p>
+        <p>控制台走单独加密的专属通道，与日常管理指令互不干扰；输入输出实时直达。</p>
         <span class="badge done">通道已验证 · 联调中</span></div>
-      <div class="feat"><span class="no mono">02</span><h3>自研终端渲染</h3>
-        <p>按 ECMA-48 / VT100 标准逐字解析的终端控件，从字形度量开始自研，非浏览器内嵌。</p>
-        <span class="badge">渲染层开发中</span></div>
-      <div class="feat"><span class="no mono">03</span><h3>文件管理</h3>
-        <p>表格化远程目录：浏览、上传下载、新建、重命名、删除——像操作本地磁盘一样操作服务端。</p>
-        <span class="badge">界面完成 · 协议开发中</span></div>
-      <div class="feat"><span class="no mono">04</span><h3>性能监控</h3>
-        <p>CPU、内存、磁盘、网络四维指标环形仪表，由 RMSC 常驻进程直推，低频高延迟链路也稳定。</p>
-        <span class="badge">指标接入中</span></div>
-      <div class="feat"><span class="no mono">05</span><h3>设备指纹准入</h3>
-        <p>首次登录记录设备指纹，陌生设备按策略自动拦截；首位管理员由运维当面审批。</p>
-        <span class="badge done">已实现</span></div>
-      <div class="feat"><span class="no mono">06</span><h3>协议核心</h3>
-        <p>X25519 双向验签握手、AES-GCM 加密帧、30 秒滚动 PSK——全部自研实现并通过互操作验证。</p>
-        <span class="badge done">已实现 · 已验证</span></div>
+      <div class="feat"><span class="no mono">02</span><h3>全局文档搜索</h3>
+        <p>双击 Shift 呼出搜索器，在上百个配置文件里秒级定位想要的条目，支持按目录等条件过滤。</p>
+        <span class="badge plan">规划中</span></div>
+      <div class="feat"><span class="no mono">03</span><h3>会学习的命令输入</h3>
+        <p>长命令可以起短名，敲两个字母就替换成完整指令；推荐顺序按你的使用频率排，越常用越靠前。</p>
+        <span class="badge plan">规划中</span></div>
+      <div class="feat"><span class="no mono">04</span><h3>配置文件可视化</h3>
+        <p>密密麻麻的 YAML 变成一张清爽的表单，每项配置连同官方注释一起呈现，改完即生效。</p>
+        <span class="badge plan">规划中</span></div>
+      <div class="feat"><span class="no mono">05</span><h3>区块体检</h3>
+        <p>哪个区块最卡、哪个区块里有人，一查便知——卡服的时候不用再满世界猜。</p>
+        <span class="badge plan">规划中</span></div>
+      <div class="feat"><span class="no mono">06</span><h3>全量日志追溯</h3>
+        <p>服务器上发生的每件事都记录在案，谁动过什么、什么时候，全部有迹可循。</p>
+        <span class="badge plan">规划中</span></div>
+      <div class="feat"><span class="no mono">07</span><h3>树状权限下放</h3>
+        <p>权限像树一样逐级下放：只能从自己有的权限里分给别人，下层操作还能设置需经上层批准。</p>
+        <span class="badge">权限层设计中</span></div>
+      <div class="feat"><span class="no mono">08</span><h3>服务器快照</h3>
+        <p>一键给整个服务器留个影，出事随时回滚——备份这件事不该靠自觉。</p>
+        <span class="badge plan">规划中</span></div>
+      <div class="feat"><span class="no mono">09</span><h3>积木式自动化</h3>
+        <p>拖积木拼出「当某件事发生时，自动执行什么」，再配上 Webhook，你的服务器会自己干活。</p>
+        <span class="badge plan">规划中</span></div>
     </div>
   </div>
 </section>
@@ -323,98 +265,29 @@ footer{padding:34px 0 40px}
   <div class="wrap">
     <div class="sec-head"><span class="sec-no mono">03 — 安全</span><h2>不信任网络，默认所有人都在偷听</h2></div>
     <p class="sec-lead">Meow Paw 的安全不外包给 TLS 或"面板后面反正有防火墙"。
-      从口令到每一帧数据，信任链条上没有第三点。</p>
+      从密码到每一条消息，信任链条上没有第三点。</p>
     <div class="steps">
-      <div class="step"><span class="n mono">STEP 1</span><h3>本地口令派生</h3>
-        <p>口令经 <code>PBKDF2-HMAC-SHA256</code> ×200,000 轮派生主种子，口令本体从不传输。</p></div>
-      <div class="step"><span class="n mono">STEP 2</span><h3>滚动时间 PSK</h3>
-        <p>HKDF 展开主种子，每 30 秒以 HMAC 滚出一次性预共享密钥，±1 窗口容错。</p></div>
-      <div class="step"><span class="n mono">STEP 3</span><h3>X25519 双向握手</h3>
-        <p>双方交换临时公钥与 nonce，以滚动 PSK 互相 HMAC 验签——中间人两头都演不下去。</p></div>
-      <div class="step"><span class="n mono">STEP 4</span><h3>AES-GCM 加密帧</h3>
-        <p>会话密钥由 DH 与 PSK 双料 HKDF 混合；每帧携带方向与序号 AAD，重放乱序一律拒收。</p></div>
+      <div class="step"><span class="n mono">STEP 1</span><h3>密码不出本机</h3>
+        <p>密码只在你自己的电脑上参与计算，网络上永远看不到它——谁都拦不走。</p></div>
+      <div class="step"><span class="n mono">STEP 2</span><h3>密钥定时更换</h3>
+        <p>连接密钥像动态口令一样定时刷新，截获一把旧钥匙，下一秒就已经失效。</p></div>
+      <div class="step"><span class="n mono">STEP 3</span><h3>双向身份确认</h3>
+        <p>连接建立时双方互相核验身份，任何第三方都无法冒充其中的任何一边。</p></div>
+      <div class="step"><span class="n mono">STEP 4</span><h3>每条消息都有封条</h3>
+        <p>每条数据自带完整性与顺序校验，被篡改、重放或调换顺序的消息一律拒收。</p></div>
     </div>
-    <div class="wire">
-      <div class="wire-head mono">帧格式 · 控制通道</div>
-      <div class="wire-body mono">
-        <span class="f">[</span><span class="k">长度 4B</span><span class="f">]</span> <span class="f">[</span><span class="k">nonce 12B</span><span class="f">]</span> <span class="f">[</span><span class="k">密文</span><span class="f">]</span> <span class="f">[</span><span class="k">tag 16B</span><span class="f">]</span>
-        <span class="f">　　AAD = </span><span class="a">"C2S"|"S2C" ‖ seq</span>
-      </div>
-    </div>
+    <p class="sec-note">以上为便于理解的设计思路说明，具体实现细节不予公开。</p>
   </div>
 </section>
 
-<!-- ================= 控制台 ================= -->
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">— —</span><h2>半夜收到报警？不用碰电脑也行</h2></div>
-    <div class="console-grid">
-      <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span class="mono">rmc — meow paw console</span></div>
-        <div class="term-body">
-          <div><span class="p">$</span> <span class="cmd">meow status</span></div>
-          <div class="out">CPU 23%   MEM 6.2/16 GB   TPS 19.98   在线 17</div>
-          <div><span class="p">$</span> <span class="cmd">say 服务器五分钟后维护，请提前下线</span></div>
-          <div class="ok">[Server] 已广播给 17 名玩家</div>
-          <div><span class="p">$</span> <span class="cmd">save-all</span></div>
-          <div class="ok">[Server] 世界已保存（1.2s）</div>
-          <div><span class="p">$</span> <span class="cursor"></span></div>
-        </div>
-      </div>
-      <ul class="con-list">
-        <li><b>独立控制台密钥<span class="badge done">已实现</span></b>
-          <p>登录完成后单独协商 K_console，控制台数据流与控制指令通道隔离。</p></li>
-        <li><b>标准级终端语义</b>
-          <p>自研终端控件按 ECMA-48 / VT100 标准逐字解析渲染，颜色、转义序列与官方客户端一致。</p></li>
-        <li><b>故障自愈<span class="badge plan">规划中</span></b>
-          <p>崩溃检测、自动重启、日志与 crash-report 归档——深夜报警交给程序先处理。</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 04 对比 ================= -->
-<section class="block" id="compare">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">04 — 对比</span><h2>与主流方案的正面对照</h2></div>
-    <p class="sec-lead">同类工具均为 Web 面板形态。下表基于各项目官网公开信息整理。</p>
-    <div class="tbl-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th></th>
-            <th class="us">Meow Paw</th>
-            <th>Pterodactyl</th>
-            <th>Multicraft</th>
-            <th>Crafty Controller</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>形态</td><td class="us">桌面客户端</td><td>Web 面板</td><td>Web 面板</td><td>Web 面板</td></tr>
-          <tr><td>面板部署</td><td class="us"><span class="yes">不需要</span></td><td>PHP + Go + 数据库</td><td>面板 + 数据库</td><td>Python 自托管</td></tr>
-          <tr><td>额外管理端口</td><td class="us"><span class="yes">0</span></td><td>面板 + 节点端口</td><td>面板 + 端口</td><td>面板端口</td></tr>
-          <tr><td>传输加密</td><td class="us"><span class="yes">端到端</span> X25519 + AES-GCM</td><td>HTTPS（止于面板）</td><td>HTTPS（止于面板）</td><td>SSL（止于面板）</td></tr>
-          <tr><td>口令去向</td><td class="us"><span class="yes">永不上传</span>，本地派生</td><td>服务器端哈希存储</td><td>服务器端存储</td><td>服务器端哈希存储</td></tr>
-          <tr><td>控制台通道</td><td class="us">独立密钥加密通道</td><td>WebSocket</td><td>WebSocket</td><td>WebSocket</td></tr>
-          <tr><td>设备指纹准入</td><td class="us"><span class="yes">有</span>，陌生设备拦截</td><td class="no2">无</td><td class="no2">无</td><td class="no2">无</td></tr>
-          <tr><td>授权</td><td class="us">开发中</td><td>MIT</td><td>商业授权</td><td>开源</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="tbl-note">注：AMP（CubeCoders）同为商业 Web 面板，未列入表内。Meow Paw 处于开发阶段，能力以最终发布版本为准；
-      竞品信息整理自各官网（2026-08）。</p>
-  </div>
-</section>
-
-<!-- ================= 05 下载 ================= -->
+<!-- ================= 04 下载 ================= -->
 <section class="block dl" id="download">
   <div class="wrap">
-    <div class="kicker mono">Early Access</div>
     <h2>把服务器管理装回桌面。</h2>
     <p>Meow Paw 正在活跃开发中，首个公开版本筹备中。现在关注，发布当天即可上手。</p>
     <div class="dl-btns">
       <a class="btn primary" href="#top">订阅发布通知（即将开放）</a>
-      <a class="btn ghost" href="#security">阅读协议设计</a>
+      <a class="btn ghost" href="#security">了解安全设计</a>
     </div>
     <div class="dl-meta mono">v1.0.0 · 开发中 · Windows / macOS / Linux</div>
   </div>
@@ -423,14 +296,33 @@ footer{padding:34px 0 40px}
 <!-- ================= 页脚 ================= -->
 <footer>
   <div class="wrap foot-in">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.4" ry="3.6"/><ellipse cx="5.6" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.4" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="18.4" cy="11" rx="1.9" ry="2.5"/></svg>
+    <img src="MeowPawLogo.png" alt="Meow Paw Logo">
     <b>Meow Paw</b><span class="sep">·</span><span>© 2026 ctimetbukii</span><span class="sep">·</span><span>独立开发</span>
-    <span class="meow">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.4" ry="3.6"/><ellipse cx="5.6" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.4" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="18.4" cy="11" rx="1.9" ry="2.5"/></svg>
-      <b>喵。</b>
-    </span>
+    <span class="meow"><b>喵。</b></span>
   </div>
 </footer>
+
+<script>
+/* Hero 打字效果：像终端一样敲出 "Meow Paw" */
+(function(){
+  var text = "Meow Paw", el = document.getElementById("tw");
+  if(!el) return;
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.textContent = text; return;
+  }
+  var i = 0;
+  function tick(){
+    if(i <= text.length){
+      el.textContent = text.slice(0, i++);
+      var ch = text[i - 2];
+      setTimeout(tick, ch === " " ? 240 : 120 + Math.random() * 90);
+    } else {
+      document.getElementById("caret").remove();
+    }
+  }
+  setTimeout(tick, 500);
+})();
+</script>
 
 </body>
 </html>
