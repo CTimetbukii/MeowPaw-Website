@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meow Paw — 你的 Minecraft 服务器，一爪掌控</title>
+<meta name="description" content="Meow Paw 是一套 Minecraft 服务器远程管理套件：自研端到端加密协议、液态玻璃桌面客户端、实时监控与远程控制台。">
+<style>
+:root{
+  --pink:#FF7AB8; --pink-soft:#FFB3D9; --pink-deep:#E85A9E;
+  --violet:#9B8CFF; --cyan:#7CD4FD; --mint:#7FE7C4;
+  --ink:#2B2233; --ink-soft:#6E6278; --ink-faint:#9A8FA6;
+  --bg:#FDF4F9; --card:rgba(255,255,255,.72); --line:rgba(255,122,184,.18);
+  --shadow:0 20px 60px -18px rgba(232,90,158,.28);
+  --r-lg:28px; --r-md:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--pink-soft);color:var(--ink)}
+
+/* ---------- 背景樱花瓣 ---------- */
+.petal{position:fixed;top:-40px;border-radius:60% 40% 55% 45%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 30% 30%,#FFD9EC,#FFB3D9);opacity:.55;
+  animation:fall linear infinite;}
+@keyframes fall{
+  0%{transform:translateY(-5vh) translateX(0) rotate(0deg)}
+  100%{transform:translateY(110vh) translateX(8vw) rotate(340deg)}
+}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5}
+.blob.b1{width:520px;height:520px;background:#FFD9EC;top:-160px;left:-120px}
+.blob.b2{width:420px;height:420px;background:#E4DCFF;top:30%;right:-140px}
+.blob.b3{width:460px;height:460px;background:#D2F4FF;bottom:-180px;left:22%}
+
+/* ---------- 顶栏 ---------- */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:28px;padding:10px 22px;border-radius:60px;
+  background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);box-shadow:0 8px 30px -12px rgba(232,90,158,.25);}
+nav .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px}
+nav .logo img{width:30px;height:30px}
+nav a{color:var(--ink-soft);text-decoration:none;font-size:14px;font-weight:600;transition:color .2s}
+nav a:hover{color:var(--pink-deep)}
+nav .cta{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff!important;
+  padding:8px 18px;border-radius:40px;box-shadow:0 6px 18px -6px var(--pink-deep)}
+@media(max-width:720px){nav a.hide-m{display:none}}
+
+/* ---------- Hero ---------- */
+header{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px}
+.paw-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:40px;
+  background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);
+  font-size:13px;font-weight:700;color:var(--pink-deep);margin-bottom:26px;
+  animation:pop .5s cubic-bezier(.22,1,.36,1) both}
+h1{font-size:clamp(42px,7vw,84px);line-height:1.08;font-weight:900;letter-spacing:-1px;
+  animation:pop .55s .08s cubic-bezier(.22,1,.36,1) both}
+h1 .grad{background:linear-gradient(120deg,var(--pink-deep),var(--violet) 60%,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:22px;font-size:clamp(16px,2.2vw,20px);color:var(--ink-soft);max-width:640px;line-height:1.75;
+  animation:pop .55s .16s cubic-bezier(.22,1,.36,1) both}
+.hero-btns{margin-top:38px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  animation:pop .55s .24s cubic-bezier(.22,1,.36,1) both}
+.btn{padding:15px 34px;border-radius:50px;font-size:16px;font-weight:800;text-decoration:none;
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,var(--pink),var(--pink-deep));color:#fff;
+  box-shadow:0 14px 34px -10px var(--pink-deep)}
+.btn.ghost{background:var(--card);color:var(--pink-deep);border:1px solid var(--line);
+  backdrop-filter:blur(12px)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+
+.hero-stats{display:flex;gap:14px;margin-top:64px;flex-wrap:wrap;justify-content:center;
+  animation:pop .55s .32s cubic-bezier(.22,1,.36,1) both}
+.stat{padding:18px 26px;border-radius:var(--r-md);background:var(--card);border:1px solid var(--line);
+  backdrop-filter:blur(14px);min-width:150px;box-shadow:0 10px 26px -14px rgba(232,90,158,.22)}
+.stat b{display:block;font-size:26px;background:linear-gradient(120deg,var(--pink-deep),var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:13px;color:var(--ink-faint);font-weight:600}
+
+/* ---------- 区块通用 ---------- */
+section{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:90px 24px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:3px;color:var(--pink-deep);text-transform:uppercase}
+h2{font-size:clamp(28px,4vw,44px);font-weight:900;margin-top:10px;letter-spacing:-.5px}
+.lead{margin-top:14px;color:var(--ink-soft);font-size:16px;line-height:1.8;max-width:620px}
+/* 渐入效果依赖 JS（body.js 由脚本添加）：无 JS 时内容直接可见（渐进增强） */
+body.js .reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+body.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- 功能卡片 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:30px;backdrop-filter:blur(16px);box-shadow:0 14px 40px -20px rgba(232,90,158,.24);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card .icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:26px;margin-bottom:18px;background:linear-gradient(135deg,#FFE3F1,#EFE9FF)}
+.card h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.card p{font-size:14px;color:var(--ink-soft);line-height:1.75}
+.card code{background:#FFE9F4;color:var(--pink-deep);padding:2px 7px;border-radius:7px;font-size:12.5px;font-weight:700}
+
+/* ---------- 加密时间线 ---------- */
+.crypto{margin-top:44px;background:linear-gradient(160deg,#FFF0F7,#F3EFFF 55%,#EDF9FF);
+  border:1px solid var(--line);border-radius:var(--r-lg);padding:40px;backdrop-filter:blur(16px);
+  box-shadow:var(--shadow)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:28px}
+.step{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);border-radius:var(--r-md);
+  padding:20px;position:relative}
+.step .n{position:absolute;top:-13px;left:18px;background:linear-gradient(135deg,var(--pink),var(--violet));
+  color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:20px}
+.step h4{font-size:15px;font-weight:800;margin:8px 0 8px}
+.step p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.step .tag{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:800;color:var(--violet);
+  background:#F0EBFF;padding:3px 10px;border-radius:12px}
+
+/* ---------- 终端 showcase ---------- */
+.showcase{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-top:44px}
+@media(max-width:880px){.showcase{grid-template-columns:1fr}}
+.terminal{background:#241B2E;border-radius:var(--r-md);overflow:hidden;
+  box-shadow:0 30px 70px -24px rgba(43,34,51,.5);border:1px solid rgba(255,255,255,.08)}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,.05)}
+.term-bar i{width:12px;height:12px;border-radius:50%}
+.term-bar i:nth-child(1){background:#FF5F57}.term-bar i:nth-child(2){background:#FEBC2E}.term-bar i:nth-child(3){background:#28C840}
+.term-bar span{margin-left:auto;font-size:12px;color:#B9AEC9;font-weight:600}
+.term-body{padding:18px 20px 22px;font-family:"Cascadia Code","Cascadia Mono",Consolas,monospace;
+  font-size:13.5px;line-height:1.85;min-height:270px;color:#E8DFF2;white-space:pre-wrap}
+.term-body .p{color:#FF8FC6}.term-body .ok{color:#7FE7C4}.term-body .dim{color:#8B7FA0}
+.term-body .warn{color:#FEBC2E}.term-body .vv{color:#B7A8FF}
+.cursor{display:inline-block;width:8px;height:16px;background:#FF8FC6;vertical-align:-2px;
+  animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mock-list{display:flex;flex-direction:column;gap:14px}
+.mock-item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-md);padding:18px 20px;backdrop-filter:blur(12px)}
+.mock-item .dot{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:18px;background:linear-gradient(135deg,#FFE3F1,#E4FBFF)}
+.mock-item b{font-size:15px}
+.mock-item p{font-size:13px;color:var(--ink-soft);margin-top:4px;line-height:1.65}
+
+/* ---------- 架构 ---------- */
+.arch{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:40px;backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.arch-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
+.node{border-radius:var(--r-md);padding:22px;border:1.5px dashed var(--pink-soft);background:rgba(255,255,255,.6);text-align:center}
+.node.solid{border-style:solid;border-color:var(--pink);background:linear-gradient(160deg,#FFF0F7,#F6F1FF)}
+.node .role{font-size:12px;font-weight:800;color:var(--pink-deep);letter-spacing:1px}
+.node h4{font-size:17px;font-weight:800;margin:6px 0 8px}
+.node p{font-size:13px;color:var(--ink-soft);line-height:1.7}
+.node .stack{margin-top:10px;font-size:11.5px;font-weight:700;color:var(--violet)}
+.arrow-row{text-align:center;color:var(--pink);font-size:20px;margin:14px 0;letter-spacing:8px}
+
+/* ---------- CTA / 页脚 ---------- */
+.final{text-align:center;padding:110px 24px 90px;position:relative;z-index:1}
+.final h2{font-size:clamp(30px,5vw,52px)}
+footer{position:relative;z-index:1;text-align:center;padding:34px 20px 44px;color:var(--ink-faint);
+  font-size:13px;border-top:1px solid var(--line);max-width:1120px;margin:0 auto}
+footer .heart{color:var(--pink-deep)}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav>
+  <div class="logo"><img src="MeowPawLogo.png" alt="Meow Paw Logo">Meow Paw</div>
+  <a href="#features" class="hide-m">功能</a>
+  <a href="#crypto" class="hide-m">加密协议</a>
+  <a href="#console" class="hide-m">控制台</a>
+  <a href="#arch" class="hide-m">架构</a>
+  <a href="#get" class="cta">抓一只喵 →</a>
+</nav>
+
+<header>
+  <div class="paw-badge">🐾 正在内测开发中 · v1.0.0 首个公开版本筹备中</div>
+  <h1>你的 Minecraft 服务器<br><span class="grad">一爪掌控</span></h1>
+  <p class="sub">Meow Paw 是一套为 Minecraft 腐竹打造的远程管理套件：<br>自研端到端加密协议 × 液态玻璃桌面客户端 × 常驻服务器的 RMSC 被控端——把控制台、文件、性能监控揉进一只软软的猫爪里。</p>
+  <div class="hero-btns">
+    <a class="btn primary" href="#get">🐾 立即体验</a>
+    <a class="btn ghost" href="#features">看看猫爪会什么 ↓</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>X25519 + AES-GCM</b><span>全程端到端加密</span></div>
+    <div class="stat"><b>PBKDF2 ×20 万轮</b><span>密码永不出网</span></div>
+    <div class="stat"><b>30s 滚动 PSK</b><span>密钥有时效，抓包也白搭</span></div>
+    <div class="stat"><b>4 端协同</b><span>客户端 · RMSC · 用户/订阅服务</span></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="reveal">
+    <div class="eyebrow">FEATURES</div>
+    <h2>猫爪伸出，什么都能抓到</h2>
+    <p class="lead">工作台 12 个页面覆盖腐竹日常：从开机那一刻的性能总览，到半夜服务器崩了时的远程救场。</p>
+  </div>
+  <div class="grid">
+    <div class="card reveal"><div class="icon">📊</div><h3>实时性能环</h3><p>CPU / 内存 / 磁盘 / 网络四联环形仪表，数据由 RMSC 常驻进程直推，海外高延迟服务器也稳。</p></div>
+    <div class="card reveal"><div class="icon">💻</div><h3>远程控制台</h3><p>独立 AES-GCM 加密的 Console 通道直连 Minecraft stdin/stdout，自研终端控件按 ECMA-48 / VT100 标准逐字渲染。</p></div>
+    <div class="card reveal"><div class="icon">📁</div><h3>文件管理器</h3><p>面包屑导航 + 表格化远程文件列表，上传下载、新建重命名删除，像逛本地磁盘一样逛服务端目录。</p></div>
+    <div class="card reveal"><div class="icon">🪟</div><h3>灵动岛浮动命令窗</h3><p>终端滚出视野时，一个迷你命令窗弹性浮出——缩放不过冲、内容延迟淡入，苹果味儿的动效调校。</p></div>
+    <div class="card reveal"><div class="icon">🔑</div><h3>设备指纹 + 权限分级</h3><p>首次登录记录设备指纹，陌生设备自动拦截；ADMINISTRATOR / MANAGER 分级，首位管理员由运维当面 60 秒审批。</p></div>
+    <div class="card reveal"><div class="icon">🌗</div><h3>亮暗双主题</h3><p>AtomUI Ant-Design 风格控件库，所有颜色跟随系统主题动态切换，绝无硬编码的"发灰"界面。</p></div>
+  </div>
+</section>
+
+<section id="crypto">
+  <div class="reveal">
+    <div class="eyebrow">ZERO-TRUST PROTOCOL</div>
+    <h2>不信任网络，连我们自己都不信</h2>
+    <p class="lead">Meow Paw 的控制通道不是"套个 TLS"就完事——握手、密钥、帧格式全部自研，密码从不离开你的键盘。</p>
+  </div>
+  <div class="crypto reveal">
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><h4>本地口令派生</h4><p>RMSC 上设置的密码经 <b>PBKDF2-HMAC-SHA256 × 200,000 轮</b> 派生主种子，密码本体永不传输。</p><span class="tag">离线暴力？先跑 20 万轮</span></div>
+      <div class="step"><div class="n">STEP 2</div><h4>滚动时间 PSK</h4><p>HKDF 展开主种子 → 每 <b>30 秒</b>用 HMAC 滚出一次性预共享密钥，±1 窗口容错。</p><span class="tag">TOTP 同款思路</span></div>
+      <div class="step"><div class="n">STEP 3</div><h4>X25519 双向握手</h4><p>双方交换临时公钥 + nonce，并用滚动 PSK 互相 HMAC 验签——中间人两头都演不下去。</p><span class="tag">ECDHE 前向保密</span></div>
+      <div class="step"><div class="n">STEP 4</div><h4>AES-GCM 加密帧</h4><p>会话密钥由 DH + PSK 双料 HKDF 混合；每帧带方向与序号 AAD，重放、乱序、篡改一律拒收。</p><span class="tag">比文档还严的实现</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="console">
+  <div class="reveal">
+    <div class="eyebrow">LIVE CONSOLE</div>
+    <h2>半夜崩服？被窝里也能救</h2>
+    <p class="lead">不用 SSH、不用面板网页，点开猫爪，服务器的每一行日志实时滚到你眼前。</p>
+  </div>
+  <div class="showcase">
+    <div class="terminal reveal">
+      <div class="term-bar"><i></i><i></i><i></i><span>Meow Paw · 控制台通道已加密</span></div>
+      <div class="term-body" id="term"></div>
+    </div>
+    <div class="mock-list">
+      <div class="mock-item reveal"><div class="dot">🔒</div><div><b>Console 通道独立密钥</b><p>登录完成后再协商一把 K_console，控制台数据流与控制指令物理隔离。</p></div></div>
+      <div class="mock-item reveal"><div class="dot">🧩</div><div><b>OperateRelayer 插件桥</b><p>Bukkit / Mod 双实现桥接，管理操作直达服务器内部，不止于 stdin 命令。</p></div></div>
+      <div class="mock-item reveal"><div class="dot">🛡️</div><div><b>故障自愈（规划中）</b><p>FailureRecoveringUnit 检测崩溃自动重启，日志与 crash-report 自动归档。</p></div></div>
+      <div class="mock-item reveal"><div class="dot">🐱</div><div><b>液态玻璃 UI</b><p>Avalonia + AtomUI 打造，干净透亮不发灰，动效逐帧调出来的那种。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="arch">
+  <div class="reveal">
+    <div class="eyebrow">ARCHITECTURE</div>
+    <h2>四端协同的猫爪家族</h2>
+    <p class="lead">客户端只管卖萌，重活全交给跑在服务器上的 RMSC 被控端。</p>
+  </div>
+  <div class="arch reveal">
+    <div class="arch-row">
+      <div class="node solid"><div class="role">桌面客户端</div><h4>Meow Paw Client</h4><p>液态玻璃工作台：控制台、文件、性能、权限、备份……12 个页面一站式管理。</p><div class="stack">Avalonia 12 · AtomUI · .NET 10</div></div>
+      <div class="node"><div class="role">被控端 · 常驻服务器</div><h4>RMSC</h4><p>Java 21 虚拟线程常驻进程，加密协议核心 + 状态监控 + 日志 + 自愈调度。</p><div class="stack">Java 21 · X25519 · AES-GCM</div></div>
+    </div>
+    <div class="arrow-row">🐾 ═══ 端到端加密控制通道 ═══ 🐾</div>
+    <div class="arch-row">
+      <div class="node"><div class="role">账号与令牌</div><h4>UserService</h4><p>JWT 签发 + RSA 公钥分发 + ControlResource 加密管理 API。</p><div class="stack">Quarkus 3 · RSASSA-PSS</div></div>
+      <div class="node"><div class="role">订阅与订单</div><h4>SubscribeService</h4><p>订阅订单处理服务，为未来的 Pro 功能铺路。</p><div class="stack">Quarkus 3 · 孵化中</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="final" id="get">
+  <div class="reveal">
+    <div class="eyebrow">EARLY ACCESS</div>
+    <h2>想把这只猫爪<br>按在你的服务器上吗？</h2>
+    <p class="lead" style="margin:18px auto 0">Meow Paw 正在活跃开发中，首个公开版本 <b>v1.0.0</b> 筹备ing。<br>现在关注，发布那天第一个让猫爪伸进你的服务器。</p>
+    <div class="hero-btns" style="margin-top:36px">
+      <a class="btn primary" href="#" onclick="return false">🐾 订阅发布通知（即将开放）</a>
+      <a class="btn ghost" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">回到顶部 ↑</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <img src="MeowPawLogo.png" alt="" style="width:44px;height:44px;vertical-align:-14px;margin-right:6px">
+  <b style="color:var(--ink)">Meow Paw</b> · 一只为腐竹而生的猫爪<br><br>
+  用 <span class="heart">♥</span> 和猫粮独立开发 · © 2026 ctimetbukii · 页面为早期宣传稿，功能以实际发布为准
+</footer>
+
+<script>
+document.body.classList.add('js');
+
+/* 樱花瓣 */
+for(let i=0;i<14;i++){
+  const p=document.createElement('div');p.className='petal';
+  const s=8+Math.random()*14;
+  p.style.width=s+'px';p.style.height=s*0.8+'px';
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(9+Math.random()*10)+'s';
+  p.style.animationDelay=(-Math.random()*14)+'s';
+  document.body.appendChild(p);
+}
+
+/* 滚动显现（?static 参数可跳过动画直接全显，供无头截图/测试用） */
+const forceShow = /[?#]static/.test(location.href);
+if (forceShow) {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+} else {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+/* 终端打字秀 */
+const lines=[
+  ['dim','$ 正在建立安全通道…'],
+  ['p','[握手] X25519 密钥交换完成 · 双向 HMAC 验签通过'],
+  ['ok','[通道] AES-GCM 会话已建立 ✓ 控制台通道绑定成功'],
+  ['vv','[推送] CPU 23% · 内存 6.2/16 GB · 在线 17 人 · TPS 19.98'],
+  ['dim',''],
+  ['','> say 猫猫来接管服务器啦，大家欢迎~'],
+  ['ok','[Server] 广播发送成功'],
+  ['','> save-all'],
+  ['ok','[Server] 世界已保存 (耗时 1.2s)'],
+  ['warn','[监控] 检测到 1 台陌生设备尝试登录 → 已按策略自动拦截'],
+  ['dim',''],
+];
+const term=document.getElementById('term');
+let li=0;
+function typeLine(){
+  if(li>=lines.length){
+    term.insertAdjacentHTML('beforeend','<span class="p">meow</span><span class="dim">@</span><span class="vv">rmsc</span> <span class="dim">~</span> $ <span class="cursor"></span>');
+    return;
+  }
+  const [cls,text]=lines[li++];
+  const span=document.createElement('span');
+  if(cls)span.className=cls;
+  term.appendChild(span);
+  let ci=0;
+  (function tick(){
+    span.textContent=text.slice(0,++ci);
+    if(ci<text.length)setTimeout(tick,14+Math.random()*20);
+    else{term.appendChild(document.createTextNode('\n'));setTimeout(typeLine,260);}
+  })();
+}
+new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){ob.disconnect();typeLine();}},{threshold:.3})
+  .observe(document.getElementById('console'));
+if (forceShow) typeLine();
+/* 长截图模式下压缩满屏区块（min-height:100vh 会随窗口高度膨胀，把后续内容推出截图范围） */
+if (forceShow) {
+  const st = document.createElement('style');
+  st.textContent = 'header{min-height:auto!important;padding:110px 24px 60px}';
+  document.head.appendChild(st);
+}
+</script>
+</body>
+</html>

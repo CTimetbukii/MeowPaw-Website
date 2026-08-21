@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meow Paw — 配色方案提案</title>
+<style>
+/* ============================================================
+   Meow Paw 配色提案 · 三套并排预览
+   设计原则：纸感底色 + 墨色文字 + 单一强调色（<5% 面积）
+   零渐变 · 零 emoji · 发丝线分隔 · 等宽小标签
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  background:#F2F0ED;color:#201D1A;
+  -webkit-font-smoothing:antialiased;
+}
+.page{max-width:1080px;margin:0 auto;padding:56px 32px 80px}
+
+/* ---- 提案页头 ---- */
+.prop-head{border-bottom:1px solid #D8D3CC;padding-bottom:28px;margin-bottom:14px}
+.prop-head .kicker{
+  font-family:"Cascadia Code",Consolas,monospace;font-size:11px;
+  letter-spacing:.22em;color:#8A837A;text-transform:uppercase;
+}
+.prop-head h1{font-size:30px;font-weight:650;letter-spacing:-.02em;margin-top:10px}
+.prop-head p{font-size:14px;color:#6E675F;margin-top:10px;line-height:1.8;max-width:640px}
+
+/* ---- 规则条 ---- */
+.rules{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;
+  border:1px solid #D8D3CC;background:#FBFAF8;margin:26px 0 44px;
+}
+.rules div{padding:14px 18px;border-right:1px solid #E4E0D9}
+.rules div:last-child{border-right:none}
+.rules b{display:block;font-size:12px;letter-spacing:.08em;color:#201D1A}
+.rules span{font-size:12px;color:#8A837A}
+
+/* ---- 每套方案 ---- */
+.proposal{border:1px solid #D8D3CC;background:var(--paper);margin-bottom:40px;overflow:hidden}
+.proposal .meta{
+  display:flex;align-items:baseline;gap:14px;padding:16px 26px;
+  border-bottom:1px solid var(--line);
+}
+.proposal .meta .id{
+  font-family:"Cascadia Code",Consolas,monospace;font-size:12px;
+  color:var(--accent);letter-spacing:.14em;
+}
+.proposal .meta h2{font-size:17px;font-weight:650;letter-spacing:-.01em}
+.proposal .meta .verdict{margin-left:auto;font-size:12px;color:var(--ink-2)}
+
+/* 色板行 */
+.swatches{display:grid;grid-template-columns:repeat(6,1fr)}
+.sw{height:86px;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw i{font-style:normal;font-size:10.5px;line-height:1.5;color:rgba(0,0,0,.55)}
+.sw.light i{color:rgba(0,0,0,.55)}
+.sw b{font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sw.light b{color:#201D1A;text-shadow:none}
+.sw-name{font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.sw.light .sw-name{color:rgba(0,0,0,.5);text-shadow:none}
+
+/* 迷你 hero 示意（每套用自己的变量渲染） */
+.demo{padding:44px 40px 46px;background:var(--paper)}
+.demo .overline{
+  font-family:"Cascadia Code",Consolas,monospace;font-size:11px;
+  letter-spacing:.24em;color:var(--accent);text-transform:uppercase;
+}
+.demo h3{font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.025em;
+  color:var(--ink);margin-top:14px;line-height:1.18}
+.demo h3 em{font-style:normal;color:var(--accent)}
+.demo p{font-size:14px;line-height:1.85;color:var(--ink-2);margin-top:14px;max-width:520px}
+.demo .row{display:flex;gap:12px;margin-top:26px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;font-size:13.5px;font-weight:600;text-decoration:none;
+  padding:10px 22px;border-radius:6px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{color:var(--ink);border:1px solid var(--line-strong);
+  background:var(--surface)}
+.demo .stat{margin-left:auto;text-align:right}
+.demo .stat b{display:block;font-size:15px;font-weight:650;color:var(--ink)}
+.demo .stat span{font-size:11px;color:var(--ink-2)}
+
+/* 猫爪角落示意 */
+.meow-corner{
+  margin-top:30px;padding-top:14px;border-top:1px dashed var(--line-strong);
+  font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:8px;
+}
+.meow-corner .paw{width:14px;height:14px;color:var(--accent)}
+
+/* ---- 方案 A：纸与莓 ---- */
+.p-a{--paper:#FAF8F6;--surface:#FFFFFF;--line:#E7E2DC;--line-strong:#D5CFC7;
+     --ink:#201D1A;--ink-2:#6E675F;--accent:#A62E5C}
+
+/* ---- 方案 B：石墨与琥珀 ---- */
+.p-b{--paper:#FAFAF9;--surface:#FFFFFF;--line:#E5E4E2;--line-strong:#D2D1CE;
+     --ink:#1E1E1C;--ink-2:#6C6C66;--accent:#C25E10}
+
+/* ---- 方案 C：雾与青 ---- */
+.p-c{--paper:#F7F9F9;--surface:#FFFFFF;--line:#DFE7E6;--line-strong:#C9D6D4;
+     --ink:#17211F;--ink-2:#5E6D6A;--accent:#0E6E62}
+
+.footnote{font-size:12px;color:#8A837A;line-height:1.8;border-top:1px solid #D8D3CC;padding-top:18px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="prop-head">
+    <div class="kicker">Meow Paw · Design Proposal 01 — Color</div>
+    <h1>配色方案提案</h1>
+    <p>三套方向，同一套设计语法：纸感底色、墨色文字、发丝线、零渐变、零 emoji。
+       强调色只占不到 5% 的画面——按钮、链接、序号、一枚爪印。其余交给留白和字重。</p>
+  </div>
+
+  <div class="rules">
+    <div><b>底</b><span>暖纸白，一页一色</span></div>
+    <div><b>墨</b><span>两级文字，不再多</span></div>
+    <div><b>线</b><span>1px 发丝线分隔</span></div>
+    <div><b>点睛</b><span>单一强调色，克制使用</span></div>
+    <div><b>喵</b><span>角落一个，仅此而已</span></div>
+  </div>
+
+  <!-- ================= A ================= -->
+  <section class="proposal p-a">
+    <div class="meta"><span class="id">A</span><h2>纸与莓 · Paper &amp; Berry</h2><span class="verdict">推荐 —— 品牌血缘的成人版</span></div>
+    <div class="swatches">
+      <div class="sw light" style="background:#FAF8F6"><span class="sw-name">paper 底</span><b>#FAF8F6</b></div>
+      <div class="sw light" style="background:#FFFFFF"><span class="sw-name">surface 卡</span><b>#FFFFFF</b></div>
+      <div class="sw light" style="background:#E7E2DC"><span class="sw-name">line 线</span><b>#E7E2DC</b></div>
+      <div class="sw" style="background:#201D1A"><span class="sw-name">ink 主墨</span><b>#201D1A</b></div>
+      <div class="sw" style="background:#6E675F"><span class="sw-name">ink-2 次墨</span><b>#6E675F</b></div>
+      <div class="sw" style="background:#A62E5C"><span class="sw-name">accent 莓</span><b>#A62E5C</b></div>
+    </div>
+    <div class="demo">
+      <div class="overline">Meow Paw · Native Control Client</div>
+      <h3>Minecraft 服务器管理，<br>从浏览器里拿出来。</h3>
+      <p>原生桌面客户端直连服务器上的 RMSC 常驻进程——不需要部署 Web 面板，
+         不需要开放面板端口，不依赖 HTTPS 证书。一条自研端到端加密通道，仅此一个入口。</p>
+      <div class="row">
+        <a class="btn primary">下载客户端</a>
+        <a class="btn ghost">查看协议设计</a>
+        <div class="stat"><b>X25519 · AES-GCM</b><span>端到端加密，密码不出键盘</span></div>
+      </div>
+      <div class="meow-corner">
+        <svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.4" ry="3.6"/><ellipse cx="5.6" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.4" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="18.4" cy="11" rx="1.9" ry="2.5"/></svg>
+        页脚会有一行小字：喵。就这些。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="proposal p-b">
+    <div class="meta"><span class="id">B</span><h2>石墨与琥珀 · Graphite &amp; Amber</h2><span class="verdict">最“工具”的一套，无品牌偏向</span></div>
+    <div class="swatches">
+      <div class="sw light" style="background:#FAFAF9"><span class="sw-name">paper 底</span><b>#FAFAF9</b></div>
+      <div class="sw light" style="background:#FFFFFF"><span class="sw-name">surface 卡</span><b>#FFFFFF</b></div>
+      <div class="sw light" style="background:#E5E4E2"><span class="sw-name">line 线</span><b>#E5E4E2</b></div>
+      <div class="sw" style="background:#1E1E1C"><span class="sw-name">ink 主墨</span><b>#1E1E1C</b></div>
+      <div class="sw" style="background:#6C6C66"><span class="sw-name">ink-2 次墨</span><b>#6C6C66</b></div>
+      <div class="sw" style="background:#C25E10"><span class="sw-name">accent 琥珀</span><b>#C25E10</b></div>
+    </div>
+    <div class="demo">
+      <div class="overline">Meow Paw · Native Control Client</div>
+      <h3>Minecraft 服务器管理，<br>从浏览器里拿出来。</h3>
+      <p>原生桌面客户端直连服务器上的 RMSC 常驻进程——不需要部署 Web 面板，
+         不需要开放面板端口，不依赖 HTTPS 证书。一条自研端到端加密通道，仅此一个入口。</p>
+      <div class="row">
+        <a class="btn primary">下载客户端</a>
+        <a class="btn ghost">查看协议设计</a>
+        <div class="stat"><b>X25519 · AES-GCM</b><span>端到端加密，密码不出键盘</span></div>
+      </div>
+      <div class="meow-corner">
+        <svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.4" ry="3.6"/><ellipse cx="5.6" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.4" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="18.4" cy="11" rx="1.9" ry="2.5"/></svg>
+        页脚会有一行小字：喵。就这些。
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="proposal p-c">
+    <div class="meta"><span class="id">C</span><h2>雾与青 · Mist &amp; Teal</h2><span class="verdict">冷静克制，略偏 SaaS</span></div>
+    <div class="swatches">
+      <div class="sw light" style="background:#F7F9F9"><span class="sw-name">paper 底</span><b>#F7F9F9</b></div>
+      <div class="sw light" style="background:#FFFFFF"><span class="sw-name">surface 卡</span><b>#FFFFFF</b></div>
+      <div class="sw light" style="background:#DFE7E6"><span class="sw-name">line 线</span><b>#DFE7E6</b></div>
+      <div class="sw" style="background:#17211F"><span class="sw-name">ink 主墨</span><b>#17211F</b></div>
+      <div class="sw" style="background:#5E6D6A"><span class="sw-name">ink-2 次墨</span><b>#5E6D6A</b></div>
+      <div class="sw" style="background:#0E6E62"><span class="sw-name">accent 青</span><b>#0E6E62</b></div>
+    </div>
+    <div class="demo">
+      <div class="overline">Meow Paw · Native Control Client</div>
+      <h3>Minecraft 服务器管理，<br>从浏览器里拿出来。</h3>
+      <p>原生桌面客户端直连服务器上的 RMSC 常驻进程——不需要部署 Web 面板，
+         不需要开放面板端口，不依赖 HTTPS 证书。一条自研端到端加密通道，仅此一个入口。</p>
+      <div class="row">
+        <a class="btn primary">下载客户端</a>
+        <a class="btn ghost">查看协议设计</a>
+        <div class="stat"><b>X25519 · AES-GCM</b><span>端到端加密，密码不出键盘</span></div>
+      </div>
+      <div class="meow-corner">
+        <svg class="paw" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="4.4" ry="3.6"/><ellipse cx="5.6" cy="11" rx="1.9" ry="2.5"/><ellipse cx="9.4" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="14.6" cy="7.8" rx="1.9" ry="2.6"/><ellipse cx="18.4" cy="11" rx="1.9" ry="2.5"/></svg>
+        页脚会有一行小字：喵。就这些。
+      </div>
+    </div>
+  </section>
+
+  <p class="footnote">
+    备注：三套方案共用同一套版式语言（系统 UI 字体 + 等宽小标签 + 1px 发丝线 + 大留白），
+    区别只在纸的色温和强调色的性格。定稿后整套页面只保留该方案的 6 个色值，不加第二强调色。
+    落地页文案全部中文，产品名保留 Meow Paw。
+  </p>
+</div>
+</body>
+</html>
