@@ -1,328 +1,832 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meow Paw — Minecraft 服务器桌面管理客户端</title>
-<meta name="description" content="Meow Paw 是原生桌面客户端形态的 Minecraft 服务器管理工具：安装、输入密码，剩下的一条自建加密通道替你处理。无需部署 Web 面板，无需申请证书。">
-<meta name="theme-color" content="#FAF8F6">
-<style>
-/* ============================================================
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <title>Meow Paw — Minecraft 服务器桌面管理客户端</title>
+  <meta name="description" content="Meow Paw 是原生桌面客户端形态的 Minecraft 服务器管理工具：安装、输入密码，剩下的一条自建加密通道替你处理。无需部署 Web 面板，无需申请证书。">
+  <meta name="theme-color" content="#FAF8F6">
+  <style>
+    /* ============================================================
    Meow Paw · 官网 v3 — 纸与玫瑰（Paper & Rose）
    纸感底色 / 墨色两级 / 1px 发丝线 / 单一玫瑰粉点缀 / 零渐变 / 零 emoji
    ============================================================ */
-:root{
-  --paper:#FAF8F6; --surface:#FFFFFF;
-  --hero-bg:#F6EDF1;
-  --line:#E7E2DC; --line-strong:#D5CFC7;
-  --ink:#201D1A; --ink-2:#6E675F;
-  --accent:#D6557F; --accent-deep:#B23A63; --accent-soft:#FBE9F0;
-  --term-bg:#232022; --term-fg:#EDE9E3; --term-dim:#A39B92;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  font-family:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
-  background:var(--paper);color:var(--ink);
-  -webkit-font-smoothing:antialiased;line-height:1.6;
-}
-::selection{background:var(--accent);color:#fff}
-a{color:var(--accent);text-decoration:none}
-a:hover{color:var(--accent-deep)}
-.mono{font-family:"Cascadia Code","Cascadia Mono","JetBrains Mono",Consolas,monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+    :root {
+      --paper: #FAF8F6;
+      --surface: #FFFFFF;
+      --hero-bg: #F6EDF1;
+      --line: #E7E2DC;
+      --line-strong: #D5CFC7;
+      --ink: #201D1A;
+      --ink-2: #6E675F;
+      --accent: #D6557F;
+      --accent-deep: #B23A63;
+      --accent-soft: #FBE9F0;
+      --term-bg: #232022;
+      --term-fg: #EDE9E3;
+      --term-dim: #A39B92;
+    }
 
-/* ---------- 顶栏 ---------- */
-header.top{
-  position:sticky;top:0;z-index:50;background:var(--hero-bg);
-  border-bottom:1px solid var(--line);
-}
-.top-in{display:flex;align-items:center;height:60px;gap:36px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:16.5px;color:var(--ink)}
-.brand img{width:22px;height:22px;border-radius:5px}
-nav{display:flex;gap:26px;margin-left:12px}
-nav a{font-size:13.5px;color:var(--ink-2);font-weight:500}
-nav a:hover{color:var(--ink)}
-.top-cta{margin-left:auto;font-size:13.5px;font-weight:600;color:#fff!important;
-  background:var(--accent);padding:8px 18px;border-radius:5px}
-.top-cta:hover{background:var(--accent-deep)}
-@media(max-width:760px){nav{display:none}}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
 
-/* ---------- Hero ---------- */
-.hero{background:var(--hero-bg);border-bottom:1px solid var(--line)}
-.hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;padding:84px 0 72px;align-items:center}
-@media(max-width:960px){.hero-in{grid-template-columns:1fr;gap:44px;padding:64px 0 56px}}
+    html {
+      scroll-behavior: smooth
+    }
 
-.wordmark h1{
-  font-family:"Cascadia Code","Cascadia Mono","JetBrains Mono",Consolas,monospace;
-  font-size:clamp(46px,6.4vw,76px);font-weight:750;letter-spacing:-.03em;
-  line-height:1.05;white-space:nowrap;margin-top:8px;
-}
-.caret{display:inline-block;width:2px;height:.92em;background:var(--ink);
-  vertical-align:-.1em;margin-left:.06em;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.caret{animation:none}}
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
 
-/* Hero 右：正片叠底大 Logo */
-.hero-logo{display:flex;align-items:center;justify-content:center}
-.hero-logo img{
-  width:min(100%,380px);height:auto;
-  mix-blend-mode:multiply;
-}
-@media(max-width:960px){.hero-logo img{width:min(64vw,300px)}}
+    ::selection {
+      background: var(--accent);
+      color: #fff
+    }
 
-.tagline{margin-top:18px;font-size:clamp(20px,2.4vw,28px);font-weight:650;letter-spacing:-.01em;line-height:1.35}
-.hero .sub{margin-top:16px;font-size:15.5px;color:var(--ink-2);max-width:500px}
-.hero .sub b{color:var(--ink);font-weight:600}
-.hero-btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;font-size:14px;font-weight:600;border-radius:5px;padding:11px 24px}
-.btn.primary{background:var(--accent);color:#fff}
-.btn.primary:hover{background:var(--accent-deep)}
-.btn.ghost{border:1px solid var(--line-strong);color:var(--ink);background:var(--surface)}
-.btn.ghost:hover{border-color:var(--ink-2)}
+    a {
+      color: var(--accent);
+      text-decoration: none
+    }
 
-/* ---------- 区块通用 ---------- */
-section.block{border-bottom:1px solid var(--line);padding:88px 0}
-.sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.sec-no{font-size:12px;color:var(--accent);letter-spacing:.18em;font-weight:600}
-.sec-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
-.sec-lead{margin-top:14px;color:var(--ink-2);font-size:15px;max-width:560px}
+    a:hover {
+      color: var(--accent-deep)
+    }
 
-/* ---------- 01 差异对比双栏 ---------- */
-.vs{display:grid;grid-template-columns:1fr 1fr;margin-top:48px;border:1px solid var(--line);background:var(--surface)}
-@media(max-width:860px){.vs{grid-template-columns:1fr}}
-.vs-col{padding:32px 32px 28px}
-.vs-col + .vs-col{border-left:1px solid var(--line)}
-@media(max-width:860px){.vs-col + .vs-col{border-left:none;border-top:1px solid var(--line)}}
-.vs-col .tag{font-size:11px;letter-spacing:.2em;font-weight:600;color:var(--ink-2)}
-.vs-col.us .tag{color:var(--accent)}
-.vs-col h3{font-size:18px;font-weight:650;margin-top:8px}
-.flow{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;
-  font-size:12px;color:var(--ink-2);background:var(--paper)}
-.vs-col.us .flow{border-color:var(--line-strong);color:var(--ink)}
-.flow b{color:var(--ink);font-weight:600}
-.flow .enc{color:var(--accent);font-weight:600}
-.vs ul{list-style:none;margin-top:20px}
-.vs li{padding:10px 0 10px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2);position:relative}
-.vs li::before{content:"";position:absolute;left:0;top:17px;width:7px;height:7px;background:var(--line-strong)}
-.vs-col.us li{color:var(--ink)}
-.vs-col.us li::before{background:var(--accent)}
+    .mono {
+      font-family: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace
+    }
 
-/* ---------- 02 特性 ---------- */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;
-  border:1px solid var(--line);background:var(--surface)}
-@media(max-width:920px){.feats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.feats{grid-template-columns:1fr}}
-.feat{padding:28px 26px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  margin-bottom:-1px;display:flex;flex-direction:column}
-.feat .no{font-size:12px;color:var(--accent);font-weight:600;letter-spacing:.12em}
-.feat h3{font-size:16.5px;font-weight:650;margin-top:10px}
-.feat p{font-size:13px;color:var(--ink-2);margin-top:8px;flex:1}
-.badge{display:inline-block;margin-top:14px;align-self:flex-start;font-size:11px;letter-spacing:.06em;
-  padding:3px 9px;border-radius:4px;border:1px solid var(--line-strong);color:var(--ink-2);font-weight:600}
-.badge.done{border-color:var(--accent);color:var(--accent)}
-.badge.plan{border-style:dashed}
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px
+    }
 
-/* ---------- 03 安全 ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border:1px solid var(--line);background:var(--surface)}
-@media(max-width:920px){.steps{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}}
-.step{padding:26px 24px 22px;border-right:1px solid var(--line)}
-.step:nth-child(2n){border-right:none}
-@media(min-width:921px){.step:nth-child(2n){border-right:1px solid var(--line)}.step:last-child{border-right:none}}
-.step .n{font-size:11px;color:var(--accent);letter-spacing:.18em;font-weight:600}
-.step h3{font-size:15.5px;font-weight:650;margin-top:8px}
-.step p{font-size:12.5px;color:var(--ink-2);margin-top:8px}
-.sec-note{margin-top:18px;font-size:12px;color:var(--ink-2)}
+    /* ---------- 顶栏 ---------- */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--line);
+    }
 
-/* ---------- 05 下载 ---------- */
-.dl{text-align:center}
-.dl h2{font-size:clamp(28px,4vw,42px);font-weight:750;letter-spacing:-.02em}
-.dl p{margin:16px auto 0;color:var(--ink-2);font-size:15px;max-width:460px}
-.dl-btns{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
-.dl-meta{margin-top:22px;font-size:12px;color:var(--ink-2);letter-spacing:.08em}
+    .top-in {
+      display: flex;
+      align-items: center;
+      height: 60px;
+      gap: 36px
+    }
 
-/* ---------- 页脚 ---------- */
-footer{padding:34px 0 40px}
-.foot-in{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
-.foot-in img{width:18px;height:18px;border-radius:4px}
-.foot-in .sep{color:var(--line-strong);margin:0 4px}
-.meow{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-2)}
-.meow b{color:var(--accent);font-weight:600}
-</style>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 650;
+      font-size: 16.5px;
+      color: var(--ink)
+    }
+
+    .brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 5px
+    }
+
+    nav {
+      display: flex;
+      gap: 26px;
+      margin-left: 12px
+    }
+
+    nav a {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      font-weight: 500
+    }
+
+    nav a:hover {
+      color: var(--ink)
+    }
+
+    .top-cta {
+      margin-left: auto;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #fff !important;
+      background: var(--accent);
+      padding: 8px 18px;
+      border-radius: 5px
+    }
+
+    .top-cta:hover {
+      background: var(--accent-deep)
+    }
+
+    @media(max-width:760px) {
+      nav {
+        display: none
+      }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .hero-in {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 64px;
+      padding: 84px 0 72px;
+      align-items: center
+    }
+
+    @media(max-width:960px) {
+      .hero-in {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding: 64px 0 56px
+      }
+    }
+
+    .wordmark h1 {
+      font-family: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+      font-size: clamp(46px, 6.4vw, 76px);
+      font-weight: 750;
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      white-space: nowrap;
+      margin-top: 8px;
+    }
+
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: .92em;
+      background: var(--ink);
+      vertical-align: -.1em;
+      margin-left: .06em;
+      animation: blink 1.1s steps(1) infinite
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .caret {
+        animation: none
+      }
+    }
+
+    /* Hero 右：正片叠底大 Logo */
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .hero-logo img {
+      width: min(100%, 380px);
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    @media(max-width:960px) {
+      .hero-logo img {
+        width: min(64vw, 300px)
+      }
+    }
+
+    .tagline {
+      margin-top: 18px;
+      font-size: clamp(20px, 2.4vw, 28px);
+      font-weight: 650;
+      letter-spacing: -.01em;
+      line-height: 1.35
+    }
+
+    .hero .sub {
+      margin-top: 16px;
+      font-size: 15.5px;
+      color: var(--ink-2);
+      max-width: 500px
+    }
+
+    .hero .sub b {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 5px;
+      padding: 11px 24px
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-deep)
+    }
+
+    .btn.ghost {
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      background: var(--surface)
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--ink-2)
+    }
+
+    /* ---------- 区块通用 ---------- */
+    section.block {
+      border-bottom: 1px solid var(--line);
+      padding: 88px 0
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    .sec-no {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: .18em;
+      font-weight: 600
+    }
+
+    .sec-head h2 {
+      font-size: clamp(26px, 3.4vw, 36px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.25
+    }
+
+    .sec-lead {
+      margin-top: 14px;
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 560px
+    }
+
+    /* ---------- 01 差异对比双栏 ---------- */
+    .vs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 48px;
+      border: 1px solid var(--line);
+      background: var(--surface)
+    }
+
+    @media(max-width:860px) {
+      .vs {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .vs-col {
+      padding: 32px 32px 28px
+    }
+
+    .vs-col+.vs-col {
+      border-left: 1px solid var(--line)
+    }
+
+    @media(max-width:860px) {
+      .vs-col+.vs-col {
+        border-left: none;
+        border-top: 1px solid var(--line)
+      }
+    }
+
+    .vs-col .tag {
+      font-size: 11px;
+      letter-spacing: .2em;
+      font-weight: 600;
+      color: var(--ink-2)
+    }
+
+    .vs-col.us .tag {
+      color: var(--accent)
+    }
+
+    .vs-col h3 {
+      font-size: 18px;
+      font-weight: 650;
+      margin-top: 8px
+    }
+
+    .flow {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--ink-2);
+      background: var(--paper)
+    }
+
+    .vs-col.us .flow {
+      border-color: var(--line-strong);
+      color: var(--ink)
+    }
+
+    .flow b {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .flow .enc {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .vs ul {
+      list-style: none;
+      margin-top: 20px
+    }
+
+    .vs li {
+      padding: 10px 0 10px 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--ink-2);
+      position: relative
+    }
+
+    .vs li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 17px;
+      width: 7px;
+      height: 7px;
+      background: var(--line-strong)
+    }
+
+    .vs-col.us li {
+      color: var(--ink)
+    }
+
+    .vs-col.us li::before {
+      background: var(--accent)
+    }
+
+    /* ---------- 02 特性 ---------- */
+    .feats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 48px;
+      border: 1px solid var(--line);
+      background: var(--surface)
+    }
+
+    @media(max-width:920px) {
+      .feats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:620px) {
+      .feats {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .feat {
+      padding: 28px 26px 24px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: -1px;
+      display: flex;
+      flex-direction: column
+    }
+
+    .feat .no {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: .12em
+    }
+
+    .feat h3 {
+      font-size: 16.5px;
+      font-weight: 650;
+      margin-top: 10px
+    }
+
+    .feat p {
+      font-size: 13px;
+      color: var(--ink-2);
+      margin-top: 8px;
+      flex: 1
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 14px;
+      align-self: flex-start;
+      font-size: 11px;
+      letter-spacing: .06em;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-2);
+      font-weight: 600
+    }
+
+    .badge.done {
+      border-color: var(--accent);
+      color: var(--accent)
+    }
+
+    .badge.plan {
+      border-style: dashed
+    }
+
+    /* ---------- 03 安全 ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 48px;
+      border: 1px solid var(--line);
+      background: var(--surface)
+    }
+
+    @media(max-width:920px) {
+      .steps {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .steps {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .step {
+      padding: 26px 24px 22px;
+      border-right: 1px solid var(--line)
+    }
+
+    .step:nth-child(2n) {
+      border-right: none
+    }
+
+    @media(min-width:921px) {
+      .step:nth-child(2n) {
+        border-right: 1px solid var(--line)
+      }
+
+      .step:last-child {
+        border-right: none
+      }
+    }
+
+    .step .n {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .18em;
+      font-weight: 600
+    }
+
+    .step h3 {
+      font-size: 15.5px;
+      font-weight: 650;
+      margin-top: 8px
+    }
+
+    .step p {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 8px
+    }
+
+    .sec-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--ink-2)
+    }
+
+    /* ---------- 05 下载 ---------- */
+    .dl {
+      text-align: center
+    }
+
+    .dl h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 750;
+      letter-spacing: -.02em
+    }
+
+    .dl p {
+      margin: 16px auto 0;
+      color: var(--ink-2);
+      font-size: 15px;
+      max-width: 460px
+    }
+
+    .dl-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap
+    }
+
+    .dl-meta {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--ink-2);
+      letter-spacing: .08em
+    }
+
+    /* ---------- 页脚 ---------- */
+    footer {
+      padding: 34px 0 40px
+    }
+
+    .foot-in {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-2)
+    }
+
+    .foot-in img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px
+    }
+
+    .foot-in .sep {
+      color: var(--line-strong);
+      margin: 0 4px
+    }
+
+    .meow {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--ink-2)
+    }
+
+    .meow b {
+      color: var(--accent);
+      font-weight: 600
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ================= 顶栏 ================= -->
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="#top">
+  <!-- ================= 顶栏 ================= -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top">
+        <img src="MeowPawLogo.png" alt="Meow Paw Logo">
+        Meow Paw</a>
+      <nav>
+        <a href="#why">差异</a>
+        <a href="#features">特性</a>
+        <a href="#security">安全</a>
+      </nav>
+      <a class="top-cta" href="#download">获取早期版本</a>
+    </div>
+  </header>
+
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <div class="wordmark">
+          <h1><span id="tw"></span><span class="caret" id="caret"></span></h1>
+        </div>
+        <p class="tagline">服务器管理，从浏览器里拿出来。</p>
+        <p class="sub">Meow Paw 是原生桌面客户端，直连服务器上的 <b>RMSC</b> 常驻进程。
+          无需部署 Web 面板，无需申请证书——
+          一条自建加密通道，就是你和服务器之间的全部。</p>
+        <div class="hero-btns">
+          <a class="btn primary" href="#download">获取早期版本</a>
+          <a class="btn ghost" href="#why">了解不同之处</a>
+        </div>
+      </div>
+      <div class="hero-logo">
+        <img src="MeowPawLogo.png" alt="Meow Paw Logo">
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 差异 ================= -->
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no mono">01 — 差异</span>
+        <h2>不是更好的面板。<br>是另一种选择。</h2>
+      </div>
+      <p class="sec-lead">Web 面板胜在随时随地打开浏览器就能用。Meow Paw 则面向另一类腐竹：
+        希望管理工具常驻桌面、像本地软件一样跟手，服务器上少装一样东西、少维护一个服务。</p>
+      <div class="vs">
+        <div class="vs-col">
+          <div class="tag mono">WEB 面板 · 现有方案</div>
+          <h3>浏览器 → 面板 → 服务器</h3>
+          <div class="flow mono">浏览器 → HTTPS → <b>面板服务 + 数据库</b> → 服务器进程</div>
+          <ul>
+            <li>打开浏览器就能用，换设备无需安装</li>
+            <li>需要在服务器上部署并长期维护面板与数据库</li>
+            <li>面板端口、证书续期是持续的运维项</li>
+            <li>传输加密止于面板，面板可见全部管理数据</li>
+          </ul>
+        </div>
+        <div class="vs-col us">
+          <div class="tag mono">MEOW PAW · 本方案</div>
+          <h3>桌面客户端 → 服务器</h3>
+          <div class="flow mono">Meow Paw → <span class="enc">端到端加密</span> → <b>RMSC 单进程</b> → 服务器进程</div>
+          <ul>
+            <li>桌面客户端随开随用，操作跟手、可离线待命</li>
+            <li>服务器上只多一个 RMSC 常驻进程，无面板无数据库</li>
+            <li>无证书依赖——加密内建于连接本身，不外包给 TLS</li>
+            <li>加密止于你的设备与服务器，中间没有第三点</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 特性 ================= -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no mono">02 — 特性</span>
+        <h2>管服务器，也可以很享受</h2>
+      </div>
+      <p class="sec-lead">从日常操作到深度运维，每一项都冲着「少敲几个字、少开几个窗口」去设计。</p>
+      <div class="feats">
+        <div class="feat"><span class="no mono">01</span>
+          <h3>远程控制台</h3>
+          <p>控制台走单独加密的专属通道，与日常管理指令互不干扰；输入输出实时直达。</p>
+          <span class="badge done">通道已验证 · 联调中</span>
+        </div>
+        <div class="feat"><span class="no mono">02</span>
+          <h3>全局文档搜索</h3>
+          <p>双击 Shift 呼出搜索器，在上百个配置文件里秒级定位想要的条目，支持按目录等条件过滤。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+        <div class="feat"><span class="no mono">03</span>
+          <h3>会学习的命令输入</h3>
+          <p>长命令可以起短名，敲两个字母就替换成完整指令；推荐顺序按你的使用频率排，越常用越靠前。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+        <div class="feat"><span class="no mono">04</span>
+          <h3>配置文件可视化</h3>
+          <p>密密麻麻的 YAML 变成一张清爽的表单，每项配置连同官方注释一起呈现，改完即生效。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+        <div class="feat"><span class="no mono">05</span>
+          <h3>区块体检</h3>
+          <p>哪个区块最卡、哪个区块里有人，一查便知——卡服的时候不用再满世界猜。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+        <div class="feat"><span class="no mono">06</span>
+          <h3>全量日志追溯</h3>
+          <p>服务器上发生的每件事都记录在案，谁动过什么、什么时候，全部有迹可循。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+        <div class="feat"><span class="no mono">07</span>
+          <h3>树状权限下放</h3>
+          <p>权限像树一样逐级下放：只能从自己有的权限里分给别人，下层操作还能设置需经上层批准。</p>
+          <span class="badge">权限层设计中</span>
+        </div>
+        <div class="feat"><span class="no mono">08</span>
+          <h3>服务器快照</h3>
+          <p>一键给整个服务器留个影，出事随时回滚——备份这件事不该靠自觉。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+        <div class="feat"><span class="no mono">09</span>
+          <h3>积木式自动化</h3>
+          <p>拖积木拼出「当某件事发生时，自动执行什么」，再配上 Webhook，你的服务器会自己干活。</p>
+          <span class="badge plan">规划中</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 安全 ================= -->
+  <section class="block" id="security">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no mono">03 — 安全</span>
+        <h2>不信任网络，默认所有人都在偷听</h2>
+      </div>
+      <p class="sec-lead">Meow Paw 的安全不外包给 TLS 或"面板后面反正有防火墙"。
+        从密码到每一条消息，信任链条上没有第三点。</p>
+      <div class="steps">
+        <div class="step"><span class="n mono">STEP 1</span>
+          <h3>密码不出本机</h3>
+          <p>密码只在你自己的电脑上参与计算，网络上永远看不到它——谁都拦不走。</p>
+        </div>
+        <div class="step"><span class="n mono">STEP 2</span>
+          <h3>密钥定时更换</h3>
+          <p>连接密钥像动态口令一样定时刷新，截获一把旧钥匙，下一秒就已经失效。</p>
+        </div>
+        <div class="step"><span class="n mono">STEP 3</span>
+          <h3>双向身份确认</h3>
+          <p>连接建立时双方互相核验身份，任何第三方都无法冒充其中的任何一边。</p>
+        </div>
+        <div class="step"><span class="n mono">STEP 4</span>
+          <h3>每条消息都有封条</h3>
+          <p>每条数据自带完整性与顺序校验，被篡改、重放或调换顺序的消息一律拒收。</p>
+        </div>
+      </div>
+      <p class="sec-note">以上为便于理解的设计思路说明，具体实现细节不予公开。</p>
+    </div>
+  </section>
+
+  <!-- ================= 04 下载 ================= -->
+  <section class="block dl" id="download">
+    <div class="wrap">
+      <h2>把服务器管理装回桌面。</h2>
+      <p>Meow Paw 正在活跃开发中，首个公开版本筹备中。现在关注，发布当天即可上手。</p>
+      <div class="dl-btns">
+        <a class="btn primary" href="#top">订阅发布通知（即将开放）</a>
+        <a class="btn ghost" href="#security">了解安全设计</a>
+      </div>
+      <div class="dl-meta mono">v1.0.0 · 开发中 · Windows / macOS / Linux</div>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <footer>
+    <div class="wrap foot-in">
       <img src="MeowPawLogo.png" alt="Meow Paw Logo">
-      Meow Paw</a>
-    <nav>
-      <a href="#why">差异</a>
-      <a href="#features">特性</a>
-      <a href="#security">安全</a>
-    </nav>
-    <a class="top-cta" href="#download">获取早期版本</a>
-  </div>
-</header>
-
-<!-- ================= Hero ================= -->
-<section class="hero" id="top">
-  <div class="wrap hero-in">
-    <div>
-      <div class="wordmark">
-        <h1><span id="tw"></span><span class="caret" id="caret"></span></h1>
-      </div>
-      <p class="tagline">服务器管理，从浏览器里拿出来。</p>
-      <p class="sub">Meow Paw 是原生桌面客户端，直连服务器上的 <b>RMSC</b> 常驻进程。
-        无需部署 Web 面板，无需申请证书——
-        一条自建加密通道，就是你和服务器之间的全部。</p>
-      <div class="hero-btns">
-        <a class="btn primary" href="#download">获取早期版本</a>
-        <a class="btn ghost" href="#why">了解不同之处</a>
-      </div>
+      <b>Meow Paw</b><span class="sep">·</span><span>© 2026 ctimetbukii</span><span
+        class="sep">·</span><span>独立开发</span>
+      <span class="meow"><b>喵。</b></span>
     </div>
-    <div class="hero-logo">
-      <img src="MeowPawLogo.png" alt="Meow Paw Logo">
-    </div>
-  </div>
-</section>
+  </footer>
 
-<!-- ================= 01 差异 ================= -->
-<section class="block" id="why">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">01 — 差异</span><h2>不是更好的面板。<br>是另一种选择。</h2></div>
-    <p class="sec-lead">Web 面板胜在随时随地打开浏览器就能用。Meow Paw 则面向另一类腐竹：
-      希望管理工具常驻桌面、像本地软件一样跟手，服务器上少装一样东西、少维护一个服务。</p>
-    <div class="vs">
-      <div class="vs-col">
-        <div class="tag mono">WEB 面板 · 现有方案</div>
-        <h3>浏览器 → 面板 → 服务器</h3>
-        <div class="flow mono">浏览器 → HTTPS → <b>面板服务 + 数据库</b> → 服务器进程</div>
-        <ul>
-          <li>打开浏览器就能用，换设备无需安装</li>
-          <li>需要在服务器上部署并长期维护面板与数据库</li>
-          <li>面板端口、证书续期是持续的运维项</li>
-          <li>传输加密止于面板，面板可见全部管理数据</li>
-        </ul>
-      </div>
-      <div class="vs-col us">
-        <div class="tag mono">MEOW PAW · 本方案</div>
-        <h3>桌面客户端 → 服务器</h3>
-        <div class="flow mono">Meow Paw → <span class="enc">端到端加密</span> → <b>RMSC 单进程</b> → 服务器进程</div>
-        <ul>
-          <li>桌面客户端随开随用，操作跟手、可离线待命</li>
-          <li>服务器上只多一个 RMSC 常驻进程，无面板无数据库</li>
-          <li>无证书依赖——加密内建于连接本身，不外包给 TLS</li>
-          <li>加密止于你的设备与服务器，中间没有第三点</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 02 特性 ================= -->
-<section class="block" id="features">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">02 — 特性</span><h2>管服务器，也可以很享受</h2></div>
-    <p class="sec-lead">从日常操作到深度运维，每一项都冲着「少敲几个字、少开几个窗口」去设计。</p>
-    <div class="feats">
-      <div class="feat"><span class="no mono">01</span><h3>远程控制台</h3>
-        <p>控制台走单独加密的专属通道，与日常管理指令互不干扰；输入输出实时直达。</p>
-        <span class="badge done">通道已验证 · 联调中</span></div>
-      <div class="feat"><span class="no mono">02</span><h3>全局文档搜索</h3>
-        <p>双击 Shift 呼出搜索器，在上百个配置文件里秒级定位想要的条目，支持按目录等条件过滤。</p>
-        <span class="badge plan">规划中</span></div>
-      <div class="feat"><span class="no mono">03</span><h3>会学习的命令输入</h3>
-        <p>长命令可以起短名，敲两个字母就替换成完整指令；推荐顺序按你的使用频率排，越常用越靠前。</p>
-        <span class="badge plan">规划中</span></div>
-      <div class="feat"><span class="no mono">04</span><h3>配置文件可视化</h3>
-        <p>密密麻麻的 YAML 变成一张清爽的表单，每项配置连同官方注释一起呈现，改完即生效。</p>
-        <span class="badge plan">规划中</span></div>
-      <div class="feat"><span class="no mono">05</span><h3>区块体检</h3>
-        <p>哪个区块最卡、哪个区块里有人，一查便知——卡服的时候不用再满世界猜。</p>
-        <span class="badge plan">规划中</span></div>
-      <div class="feat"><span class="no mono">06</span><h3>全量日志追溯</h3>
-        <p>服务器上发生的每件事都记录在案，谁动过什么、什么时候，全部有迹可循。</p>
-        <span class="badge plan">规划中</span></div>
-      <div class="feat"><span class="no mono">07</span><h3>树状权限下放</h3>
-        <p>权限像树一样逐级下放：只能从自己有的权限里分给别人，下层操作还能设置需经上层批准。</p>
-        <span class="badge">权限层设计中</span></div>
-      <div class="feat"><span class="no mono">08</span><h3>服务器快照</h3>
-        <p>一键给整个服务器留个影，出事随时回滚——备份这件事不该靠自觉。</p>
-        <span class="badge plan">规划中</span></div>
-      <div class="feat"><span class="no mono">09</span><h3>积木式自动化</h3>
-        <p>拖积木拼出「当某件事发生时，自动执行什么」，再配上 Webhook，你的服务器会自己干活。</p>
-        <span class="badge plan">规划中</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 03 安全 ================= -->
-<section class="block" id="security">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-no mono">03 — 安全</span><h2>不信任网络，默认所有人都在偷听</h2></div>
-    <p class="sec-lead">Meow Paw 的安全不外包给 TLS 或"面板后面反正有防火墙"。
-      从密码到每一条消息，信任链条上没有第三点。</p>
-    <div class="steps">
-      <div class="step"><span class="n mono">STEP 1</span><h3>密码不出本机</h3>
-        <p>密码只在你自己的电脑上参与计算，网络上永远看不到它——谁都拦不走。</p></div>
-      <div class="step"><span class="n mono">STEP 2</span><h3>密钥定时更换</h3>
-        <p>连接密钥像动态口令一样定时刷新，截获一把旧钥匙，下一秒就已经失效。</p></div>
-      <div class="step"><span class="n mono">STEP 3</span><h3>双向身份确认</h3>
-        <p>连接建立时双方互相核验身份，任何第三方都无法冒充其中的任何一边。</p></div>
-      <div class="step"><span class="n mono">STEP 4</span><h3>每条消息都有封条</h3>
-        <p>每条数据自带完整性与顺序校验，被篡改、重放或调换顺序的消息一律拒收。</p></div>
-    </div>
-    <p class="sec-note">以上为便于理解的设计思路说明，具体实现细节不予公开。</p>
-  </div>
-</section>
-
-<!-- ================= 04 下载 ================= -->
-<section class="block dl" id="download">
-  <div class="wrap">
-    <h2>把服务器管理装回桌面。</h2>
-    <p>Meow Paw 正在活跃开发中，首个公开版本筹备中。现在关注，发布当天即可上手。</p>
-    <div class="dl-btns">
-      <a class="btn primary" href="#top">订阅发布通知（即将开放）</a>
-      <a class="btn ghost" href="#security">了解安全设计</a>
-    </div>
-    <div class="dl-meta mono">v1.0.0 · 开发中 · Windows / macOS / Linux</div>
-  </div>
-</section>
-
-<!-- ================= 页脚 ================= -->
-<footer>
-  <div class="wrap foot-in">
-    <img src="MeowPawLogo.png" alt="Meow Paw Logo">
-    <b>Meow Paw</b><span class="sep">·</span><span>© 2026 ctimetbukii</span><span class="sep">·</span><span>独立开发</span>
-    <span class="meow"><b>喵。</b></span>
-  </div>
-</footer>
-
-<script>
-/* Hero 打字效果：像终端一样敲出 "Meow Paw" */
-(function(){
-  var text = "Meow Paw", el = document.getElementById("tw");
-  if(!el) return;
-  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-    el.textContent = text; return;
-  }
-  var i = 0;
-  function tick(){
-    if(i <= text.length){
-      el.textContent = text.slice(0, i++);
-      var ch = text[i - 2];
-      setTimeout(tick, ch === " " ? 240 : 120 + Math.random() * 90);
-    } else {
-      document.getElementById("caret").remove();
-    }
-  }
-  setTimeout(tick, 500);
-})();
-</script>
+  <script>
+    /* Hero 打字效果：像终端一样敲出 "Meow Paw" */
+    (function () {
+      var text = "Meow Paw", el = document.getElementById("tw");
+      if (!el) return;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.textContent = text; return;
+      }
+      var i = 0;
+      function tick() {
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i++);
+          var ch = text[i - 2];
+          setTimeout(tick, ch === " " ? 240 : 120 + Math.random() * 90);
+        } else {
+          document.getElementById("caret").remove();
+        }
+      }
+      setTimeout(tick, 500);
+    })();
+  </script>
 
 </body>
+
 </html>
