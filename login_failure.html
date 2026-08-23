@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-en="Sign-in Failed — Meow Paw">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <title>登录失败 — Meow Paw</title>
+  <style>
+    /* ============================================================
+       Meow Paw · 登录结果页 — 纸与玫瑰（Paper & Rose）
+       与官网 v3 同语言：纸感底色 / 1px 发丝线 / 单一玫瑰粉点缀 / 零渐变
+       中英双语：按浏览器语言环境自动切换（默认中文，禁 JS 时亦是中文）
+       ============================================================ */
+    :root {
+      --paper: #FAF8F6;
+      --surface: #FFFFFF;
+      --line: #E7E2DC;
+      --ink: #201D1A;
+      --ink-2: #6E675F;
+      --accent: #D6557F;
+      --accent-deep: #B23A63;
+      --accent-soft: #FBE9F0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 52px 56px 40px;
+      text-align: center;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .mark {
+      font-size: 56px;
+      line-height: 1;
+      margin: 0 auto 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .rule {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+      margin: 18px auto;
+    }
+
+    p {
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+
+    .foot {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .foot a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .foot a:hover {
+      color: var(--accent-deep);
+    }
+
+    /* ---------- 中英切换 ---------- */
+    .i18n-en {
+      display: none;
+    }
+
+    html.en .i18n-zh {
+      display: none;
+    }
+
+    html.en .i18n-en {
+      display: inline;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="mark">&#10060;</div>
+    <span class="tag">LOGIN_FAILED</span>
+    <h1>
+      <span class="i18n-zh">登录失败</span>
+      <span class="i18n-en">Sign-in Failed</span>
+    </h1>
+    <div class="rule"></div>
+    <p>
+      <span class="i18n-zh">请返回 Meow Paw 客户端重试</span>
+      <span class="i18n-en">Please return to the Meow Paw app and retry</span>
+    </p>
+    <div class="foot"><a href="https://meowpaw.site">meowpaw.site</a></div>
+  </main>
+
+  <script>
+    (function () {
+      var langs = (navigator.languages && navigator.languages.length)
+        ? navigator.languages
+        : [navigator.language || ''];
+      var isZh = langs.some(function (l) { return /^zh/i.test(l || ''); });
+      if (isZh) return;
+      var root = document.documentElement;
+      root.classList.add('en');
+      root.lang = 'en';
+      document.title = root.getAttribute('data-title-en') || document.title;
+    })();
+  </script>
+</body>
+
+</html>
