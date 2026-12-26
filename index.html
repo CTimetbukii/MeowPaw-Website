@@ -18,7 +18,7 @@
 
   <style>
     /* ==========================================================================
-       Meow Paw — Official Website (Light Flagship Architecture)
+       Meow Paw — Official Website (Light Flagship · Alternating Split Showcase)
        Pure White & Cool Stone surfaces / High-contrast Graphite ink /
        Rose Pink brand accent / Subtle Ambient Mesh Glow / Zero Emoji
        ========================================================================== */
@@ -57,7 +57,7 @@
       --radius-lg: 16px;
       --radius-xl: 20px;
 
-      --container: 1180px;
+      --container: 1260px;
       --nav-height: 64px;
     }
 
@@ -119,10 +119,10 @@
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 36px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 768px) {
       .container {
         padding: 0 20px;
       }
@@ -190,7 +190,7 @@
       top: 0;
       z-index: 100;
       height: var(--nav-height);
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: saturate(180%) blur(18px);
       -webkit-backdrop-filter: saturate(180%) blur(18px);
       border-bottom: 1px solid var(--hairline);
@@ -240,7 +240,7 @@
     .nav-links a:hover,
     .nav-links a.is-active {
       color: var(--ink);
-      background: rgba(17, 19, 24, 0.045);
+      background: rgba(17, 19, 24, 0.048);
     }
 
     .header-actions {
@@ -322,23 +322,23 @@
 
     .ambient-glow {
       position: absolute;
-      inset: -44px -32px -28px;
+      inset: -40px -28px -24px;
       z-index: -1;
       pointer-events: none;
-      border-radius: 40px;
-      filter: blur(52px);
-      opacity: 0.85;
+      border-radius: 36px;
+      filter: blur(48px);
+      opacity: 0.82;
       background:
-        radial-gradient(46% 52% at 24% 34%, rgba(224, 79, 125, 0.17) 0%, rgba(224, 79, 125, 0) 72%),
-        radial-gradient(46% 54% at 78% 38%, rgba(146, 122, 232, 0.16) 0%, rgba(146, 122, 232, 0) 72%),
-        radial-gradient(40% 44% at 50% 74%, rgba(214, 85, 127, 0.08) 0%, rgba(214, 85, 127, 0) 70%);
+        radial-gradient(48% 54% at 24% 34%, rgba(224, 79, 125, 0.16) 0%, rgba(224, 79, 125, 0) 72%),
+        radial-gradient(48% 54% at 78% 38%, rgba(146, 122, 232, 0.15) 0%, rgba(146, 122, 232, 0) 72%),
+        radial-gradient(42% 44% at 50% 74%, rgba(214, 85, 127, 0.08) 0%, rgba(214, 85, 127, 0) 70%);
     }
 
     /* ---------- Showcase Bezel Frame ---------- */
     .showcase-bezel {
       position: relative;
       padding: 8px;
-      border-radius: 19px;
+      border-radius: 18px;
       background: var(--frame-outer-bg);
       border: 1px solid var(--hairline);
       box-shadow: var(--frame-shadow);
@@ -346,7 +346,7 @@
 
     .showcase-surface {
       position: relative;
-      border-radius: 13px;
+      border-radius: 12px;
       overflow: hidden;
       background: #FFFFFF;
       border: 1px solid rgba(17, 19, 24, 0.085);
@@ -359,10 +359,17 @@
       display: block;
     }
 
-    /* Clickable Lightbox Zoom Trigger */
     .zoomable {
       position: relative;
       cursor: zoom-in;
+    }
+
+    .zoomable img {
+      transition: transform 0.34s ease;
+    }
+
+    .zoomable:hover img {
+      transform: scale(1.008);
     }
 
     .zoom-badge {
@@ -393,7 +400,6 @@
       transform: translateY(0);
     }
 
-    /* Subtle video playback status indicator */
     .video-badge {
       position: absolute;
       right: 14px;
@@ -404,7 +410,7 @@
       gap: 6px;
       padding: 5px 10px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--hairline);
@@ -424,7 +430,7 @@
 
     /* ---------- Sections General ---------- */
     .section {
-      padding: 104px 0;
+      padding: 96px 0;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -442,13 +448,7 @@
 
     .section-header {
       max-width: 720px;
-      margin-bottom: 48px;
-    }
-
-    .section-header.centered {
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
+      margin-bottom: 52px;
     }
 
     .eyebrow {
@@ -464,7 +464,7 @@
       font-weight: 550;
       letter-spacing: 0.01em;
       box-shadow: 0 1px 2px rgba(17, 19, 24, 0.03);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .eyebrow .dot {
@@ -476,7 +476,7 @@
     }
 
     .section-title {
-      font-size: clamp(28px, 3.6vw, 44px);
+      font-size: clamp(28px, 3.4vw, 42px);
       font-weight: 750;
       letter-spacing: -0.028em;
       line-height: 1.18;
@@ -484,23 +484,216 @@
     }
 
     .section-desc {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 16px;
       line-height: 1.72;
       color: var(--ink-secondary);
     }
 
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-muted);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    .section-muted .inline-code {
+      background: #FFFFFF;
+    }
+
     @media (max-width: 768px) {
       .section {
-        padding: 72px 0;
+        padding: 68px 0;
       }
 
       .section-header {
-        margin-bottom: 34px;
+        margin-bottom: 32px;
       }
 
       .section-desc {
         font-size: 15px;
+      }
+    }
+
+    /* ---------- Alternating Split Showcase Rows ---------- */
+    .split-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.54fr);
+      gap: clamp(32px, 4.5vw, 68px);
+      align-items: center;
+      padding: 64px 0;
+    }
+
+    .split-row:first-child {
+      padding-top: 0;
+    }
+
+    .split-row:last-child {
+      padding-bottom: 0;
+    }
+
+    .split-row + .split-row {
+      border-top: 1px solid var(--hairline);
+    }
+
+    /* Swapped row: Media Left | Text Right */
+    .split-row.is-reverse {
+      grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr);
+    }
+
+    .split-row.is-reverse .split-media {
+      order: 1;
+    }
+
+    .split-row.is-reverse .split-copy {
+      order: 2;
+    }
+
+    .split-copy {
+      min-width: 0;
+    }
+
+    .split-media {
+      min-width: 0;
+    }
+
+    .split-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .split-title {
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .split-desc {
+      margin-top: 16px;
+      font-size: 15.5px;
+      line-height: 1.76;
+      color: var(--ink-secondary);
+    }
+
+    .tag-exp {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+    }
+
+    .split-points {
+      list-style: none;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .split-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .point-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .point-text strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .point-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .meta-tags {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--ink-secondary);
+    }
+
+    .section-white .meta-tag {
+      background: var(--bg-subtle);
+    }
+
+    .meta-tag svg {
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .platform-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-tertiary);
+    }
+
+    @media (max-width: 960px) {
+      .split-row,
+      .split-row.is-reverse {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 44px 0;
+      }
+
+      .split-row.is-reverse .split-copy {
+        order: 1;
+      }
+
+      .split-row.is-reverse .split-media {
+        order: 2;
       }
     }
 
@@ -575,7 +768,7 @@
 
     .hero-stage {
       margin-top: 56px;
-      max-width: 1080px;
+      max-width: 1120px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -595,7 +788,7 @@
       }
     }
 
-    /* ---------- 3. GlobalSearch Section ---------- */
+    /* ---------- Shortcut Pill (GlobalSearch) ---------- */
     .shortcut-pill {
       display: inline-flex;
       align-items: center;
@@ -607,7 +800,7 @@
       font-size: 13px;
       font-weight: 550;
       color: var(--ink-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 6px rgba(17, 19, 24, 0.04);
     }
 
@@ -640,323 +833,9 @@
       font-weight: 600;
     }
 
-    .gs-highlights {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .gs-item {
-      padding: 22px 24px;
-      border-radius: var(--radius-md);
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.025);
-    }
-
-    .gs-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      background: var(--brand-soft);
-      color: var(--brand);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .gs-item h3 {
-      font-size: 15px;
-      font-weight: 650;
-      color: var(--ink);
-      line-height: 1.35;
-    }
-
-    .gs-item p {
-      margin-top: 5px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-    }
-
-    @media (max-width: 860px) {
-      .gs-highlights {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ---------- 4. File Transfer (Segmented Control) ---------- */
-    .segment-bar {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 28px;
-    }
-
-    .segmented-control {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px;
-      border-radius: 999px;
-      background: var(--bg-muted);
-      border: 1px solid var(--hairline);
-      gap: 4px;
-    }
-
-    .seg-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .seg-btn:hover {
-      color: var(--ink);
-    }
-
-    .seg-btn.is-active {
-      background: #FFFFFF;
-      color: var(--ink);
-      box-shadow:
-        0 2px 8px rgba(17, 19, 24, 0.08),
-        0 0 0 1px rgba(17, 19, 24, 0.05);
-    }
-
-    .seg-btn.is-active svg {
-      color: var(--brand);
-    }
-
-    .tab-panel {
-      display: none;
-    }
-
-    .tab-panel.is-active {
-      display: block;
-      animation: panelFade 0.28s ease;
-    }
-
-    @keyframes panelFade {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .stage-caption {
-      margin-top: 16px;
-      text-align: center;
-      font-size: 13.5px;
-      color: var(--ink-tertiary);
-    }
-
-    /* ---------- 5. Performance & ChunkMap (Interactive Feature Tabs) ---------- */
-    .perf-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
-    .perf-tab {
-      text-align: left;
-      padding: 20px 22px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--hairline);
-      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .perf-tab::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: var(--brand);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .perf-tab:hover {
-      background: #FFFFFF;
-      border-color: var(--hairline-strong);
-    }
-
-    .perf-tab.is-active {
-      background: #FFFFFF;
-      border-color: var(--brand-border);
-      box-shadow: var(--card-shadow);
-    }
-
-    .perf-tab.is-active::before {
-      opacity: 1;
-    }
-
-    .perf-tab-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .perf-tab-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--bg-subtle);
-      color: var(--ink-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .perf-tab.is-active .perf-tab-icon {
-      background: var(--brand-soft);
-      color: var(--brand);
-    }
-
-    .perf-tab h3 {
-      font-size: 15px;
-      font-weight: 650;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .perf-tab p {
-      margin-top: 10px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-    }
-
-    @media (max-width: 920px) {
-      .perf-tabs {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ---------- 6. Ecosystem 2x2 Gallery ---------- */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .gallery-card {
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: 16px 16px 24px;
-      box-shadow: var(--card-shadow);
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .gallery-card:hover {
-      border-color: var(--hairline-strong);
-      transform: translateY(-2px);
-      box-shadow:
-        0 20px 44px -16px rgba(17, 19, 24, 0.12),
-        0 4px 10px -2px rgba(17, 19, 24, 0.05);
-    }
-
-    .card-frame {
-      padding: 7px;
-      border-radius: 14px;
-      background: var(--frame-outer-bg);
-      border: 1px solid var(--hairline);
-    }
-
-    .card-media {
-      position: relative;
-      border-radius: 9px;
-      overflow: hidden;
-      background: #FFFFFF;
-      border: 1px solid rgba(17, 19, 24, 0.075);
-    }
-
-    .card-media img {
-      width: 100%;
-      height: auto;
-      transition: transform 0.32s ease;
-    }
-
-    .gallery-card:hover .card-media img {
-      transform: scale(1.012);
-    }
-
-    .card-body {
-      padding: 20px 8px 0;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .card-body h3 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .tag-exp {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--brand);
-      background: var(--brand-soft);
-      border: 1px solid var(--brand-border);
-    }
-
-    .card-body p {
-      margin-top: 8px;
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-    }
-
-    .inline-code {
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      padding: 1px 6px;
-      border-radius: 5px;
-      background: var(--bg-muted);
-      color: var(--ink);
-      border: 1px solid var(--hairline);
-    }
-
-    @media (max-width: 820px) {
-      .gallery-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* ---------- 7. Logs & Permissions + Feature Pills ---------- */
+    /* ---------- Built-in Workbench Feature Pills ---------- */
     .pills-strip {
-      margin-top: 40px;
+      margin-top: 64px;
       padding: 22px 24px;
       border-radius: var(--radius-md);
       background: #FFFFFF;
@@ -1003,6 +882,10 @@
     }
 
     @media (max-width: 960px) {
+      .pills-strip {
+        margin-top: 44px;
+      }
+
       .pills-list {
         justify-content: flex-start;
       }
@@ -1130,7 +1013,6 @@
       }
     }
 
-    /* Zero-Trust 4-step cards */
     .trust-block {
       margin-top: 40px;
     }
@@ -1251,12 +1133,6 @@
       font-family: var(--font-mono);
       font-size: 12.5px;
       color: var(--ink-tertiary);
-    }
-
-    .cta-platforms span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .site-footer {
@@ -1588,386 +1464,437 @@
       </div>
     </section>
 
-    <!-- ================= 3. GlobalSearch 全局搜索 ================= -->
+    <!-- ================= 3. GlobalSearch 全局搜索（Row 1：文左 图右） ================= -->
     <section class="section section-subtle" id="global-search">
       <div class="container">
-        <div class="section-header centered">
-          <div class="shortcut-pill">
-            <kbd class="kbd">Shift</kbd>
-            <span class="kbd-plus">+</span>
-            <kbd class="kbd">Shift</kbd>
-            <span class="shortcut-label">随处搜索</span>
-          </div>
-          <h2 class="section-title">双击 Shift，整个服务器触手可及。</h2>
-          <p class="section-desc">上百个插件配置、深层目录文件、常用命令——不用再层层点开文件夹或切回终端。呼出 GlobalSearch，毫秒级跨文本、文件与命令精准定位，右侧直出文件名与行号，下方分屏实时代码高亮预览。</p>
-        </div>
-
-        <div class="stage-wrap">
-          <div class="ambient-glow" aria-hidden="true"></div>
-          <div class="showcase-bezel">
-            <div class="showcase-surface">
-              <video
-                class="managed-video"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="metadata"
-                poster="assets/GlobalSearch封面帧.png"
-                aria-label="GlobalSearch 双击 Shift 全局搜索实机演示">
-                <source src="assets/GlobalSearchShowcase.mp4" type="video/mp4">
-              </video>
-              <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+        <div class="split-row">
+          <div class="split-copy">
+            <div class="shortcut-pill">
+              <kbd class="kbd">Shift</kbd>
+              <span class="kbd-plus">+</span>
+              <kbd class="kbd">Shift</kbd>
+              <span class="shortcut-label">随处搜索</span>
             </div>
-          </div>
-        </div>
+            <h2 class="split-title">双击 Shift，整个服务器触手可及。</h2>
+            <p class="split-desc">上百个插件配置、深层目录文件、常用命令——不用再层层点开文件夹或切回终端。呼出 GlobalSearch，毫秒级跨文本、文件与命令精准定位，右侧直出文件名与行号，下方分屏实时代码高亮预览。</p>
 
-        <div class="gs-highlights">
-          <div class="gs-item">
-            <span class="gs-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="7"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </span>
-            <div>
-              <h3>全文内容定位到精确行号</h3>
-              <p>键入配置项或关键词，即时匹配所有配置文件与脚本内容，右侧直接标注文件名与准确行号。</p>
-            </div>
+            <ul class="split-points">
+              <li>
+                <span class="point-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <div class="point-text">
+                  <strong>全文内容定位到精确行号</strong>
+                  <span>跨配置与脚本全文检索，右侧直接标注文件名与准确行号。</span>
+                </div>
+              </li>
+              <li>
+                <span class="point-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </span>
+                <div class="point-text">
+                  <strong>跨目录文件秒级过滤</strong>
+                  <span>在全部、文本、文件与命令维度间快速筛选，无需记忆目录层级。</span>
+                </div>
+              </li>
+              <li>
+                <span class="point-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </span>
+                <div class="point-text">
+                  <strong>实时分屏语法高亮预览</strong>
+                  <span>选中命中项即在下方分屏展开高亮代码并定位到行。</span>
+                </div>
+              </li>
+            </ul>
           </div>
 
-          <div class="gs-item">
-            <span class="gs-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </span>
-            <div>
-              <h3>跨目录文件秒级过滤</h3>
-              <p>在全部、文本、文件与命令维度间一键切换，不必记住嵌套目录层级即可直达目标。</p>
-            </div>
-          </div>
-
-          <div class="gs-item">
-            <span class="gs-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </span>
-            <div>
-              <h3>实时分屏语法高亮预览</h3>
-              <p>选中结果即刻在下方分屏展开高亮源码并聚焦到对应行，免去反复打开与关闭编辑窗口。</p>
+          <div class="split-media stage-wrap">
+            <div class="ambient-glow" aria-hidden="true"></div>
+            <div class="showcase-bezel">
+              <div class="showcase-surface">
+                <video
+                  class="managed-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="assets/GlobalSearch封面帧.png"
+                  aria-label="GlobalSearch 双击 Shift 全局搜索实机演示">
+                  <source src="assets/GlobalSearchShowcase.mp4" type="video/mp4">
+                </video>
+                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= 4. 桌面级文件管理（FilePage） ================= -->
+    <!-- ================= 4. 桌面级文件管理（Row 2 图左文右 / Row 3 文左图右） ================= -->
     <section class="section section-white" id="file-transfer">
       <div class="container">
-        <div class="section-header centered">
-          <div class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            <span>桌面级文件传输</span>
-          </div>
-          <h2 class="section-title">像操作本地文件夹一样，管理远程服务器。</h2>
-          <p class="section-desc">彻底告别 Web 面板反人类的上传下载流程。直接从系统资源管理器把插件或整合包拖进窗口即刻上传，或把服务器大文件直接拖出到本地文件夹，内置独立传输队列全程可视。</p>
-        </div>
+        <div class="split-stack">
 
-        <div class="segment-bar">
-          <div class="segmented-control" role="tablist" aria-label="文件传输演示切换" data-tab-group="file-transfer">
-            <button class="seg-btn is-active" type="button" role="tab" id="tab-file-upload" aria-selected="true" aria-controls="panel-file-upload" data-tab-target="panel-file-upload">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="17 8 12 3 7 8"></polyline>
-                <line x1="12" y1="3" x2="12" y2="15"></line>
-              </svg>
-              <span>拖入即上传</span>
-            </button>
-            <button class="seg-btn" type="button" role="tab" id="tab-file-download" aria-selected="false" aria-controls="panel-file-download" data-tab-target="panel-file-download">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-              <span>拖出即下载</span>
-            </button>
-          </div>
-        </div>
-
-        <div data-panels-for="file-transfer">
-          <div class="tab-panel is-active" id="panel-file-upload" role="tabpanel" aria-labelledby="tab-file-upload">
-            <div class="showcase-bezel">
-              <div class="showcase-surface">
-                <video
-                  class="managed-video"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="assets/FilePage-Upload-封面帧.png"
-                  aria-label="拖入文件直接上传至服务器实机演示">
-                  <source src="assets/filepage-upload.mp4" type="video/mp4">
-                </video>
-                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+          <!-- Row 2：图左 文右（拖入即上传） -->
+          <div class="split-row is-reverse">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>桌面级文件传输 · 拖入即上传</span>
+              </div>
+              <h2 class="split-title">像操作本地文件夹一样，拖入即刻上传。</h2>
+              <p class="split-desc">彻底告别 Web 面板反人类的上传流程。直接从系统资源管理器把插件、配置或整合包拖进窗口即刻开始传输，内置独立传输队列全程可视，进度与速度一目了然。</p>
+              <div class="meta-tags">
+                <span class="meta-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  支持 Windows / macOS / Linux 全平台
+                </span>
+                <span class="meta-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                  </svg>
+                  独立传输队列全程可视
+                </span>
               </div>
             </div>
-            <p class="stage-caption">直接从系统资源管理器拖入插件、配置或压缩包，独立传输队列实时追踪进度。</p>
-          </div>
 
-          <div class="tab-panel" id="panel-file-download" role="tabpanel" aria-labelledby="tab-file-download">
-            <div class="showcase-bezel">
-              <div class="showcase-surface">
-                <video
-                  class="managed-video"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="assets/FilePage-Download封面帧.png"
-                  aria-label="拖出远程文件直接下载至本地实机演示">
-                  <source src="assets/filepage-download.mp4" type="video/mp4">
-                </video>
-                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface">
+                  <video
+                    class="managed-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="assets/FilePage-Upload-封面帧.png"
+                    aria-label="拖入文件直接上传至服务器实机演示">
+                    <source src="assets/filepage-upload.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+                </div>
               </div>
             </div>
-            <p class="stage-caption">选中服务端文件直接拖出至桌面或本地目录，原生系统级拖拽体验无需浏览器中转。</p>
           </div>
+
+          <!-- Row 3：文左 图右（拖出即下载） -->
+          <div class="split-row">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>桌面级文件传输 · 拖出即下载</span>
+              </div>
+              <h2 class="split-title">服务器大文件直接拖出到本地文件夹。</h2>
+              <p class="split-desc">不再需要右键等待浏览器打包与中转。直接选中服务端目录里的存档、日志或配置文件，拖到桌面或本地文件夹即可落盘下载，与本地文件操作体验一致。</p>
+              <div class="meta-tags">
+                <span class="meta-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  拖出即落盘至本地目录
+                </span>
+                <span class="meta-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                  </svg>
+                  仅支持 Windows 客户端
+                </span>
+              </div>
+              <p class="platform-note">注：受限于底层系统技术原因，拖出即下载目前仅支持 Windows 桌面客户端；拖入即上传支持 Windows / macOS / Linux 全平台。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface">
+                  <video
+                    class="managed-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="assets/FilePage-Download封面帧.png"
+                    aria-label="拖出远程文件直接下载至本地实机演示">
+                    <source src="assets/filepage-download.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. 性能剖析与区块体检（Performance & ChunkMap） ================= -->
+    <!-- ================= 5. 性能剖析与区块体检（Row 4 图左 / Row 5 文左 / Row 6 图左） ================= -->
     <section class="section section-muted" id="performance">
       <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            <span>性能剖析与区块体检</span>
-          </div>
-          <h2 class="section-title">卡顿定位不再靠猜，一眼直达根因。</h2>
-          <p class="section-desc">从多维世界区块负载热图，到插件方法级 CPU 火焰图，再到 JVM 内存与硬件曲线——把深度诊断工具直接装进客户端。</p>
-        </div>
+        <div class="split-stack">
 
-        <div class="perf-tabs" role="tablist" aria-label="性能与区块功能切换" data-tab-group="performance">
-          <button class="perf-tab is-active" type="button" role="tab" id="tab-perf-chunk" aria-selected="true" aria-controls="panel-perf-chunk" data-tab-target="panel-perf-chunk">
-            <div class="perf-tab-head">
-              <span class="perf-tab-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-                  <line x1="8" y1="2" x2="8" y2="18"></line>
-                  <line x1="16" y1="6" x2="16" y2="22"></line>
-                </svg>
-              </span>
-              <h3>区块统计与多维地图体检</h3>
-            </div>
-            <p>可视化俯瞰主世界、下界与末地的已加载区块，支持平滑缩放平移，悬停即时查看区块坐标、负载评分与实时实体分布，卡服时一眼锁定异常区块。</p>
-          </button>
-
-          <button class="perf-tab" type="button" role="tab" id="tab-perf-profiler" aria-selected="false" aria-controls="panel-perf-profiler" data-tab-target="panel-perf-profiler">
-            <div class="perf-tab-head">
-              <span class="perf-tab-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                </svg>
-              </span>
-              <h3>CPU 火焰图深度剖析（Profiler）</h3>
-            </div>
-            <p>内置火焰图与热点方法分析，无需借助第三方网页，直接在客户端内把卡顿元凶精准定位到具体插件与调用栈。</p>
-          </button>
-
-          <button class="perf-tab" type="button" role="tab" id="tab-perf-jvm" aria-selected="false" aria-controls="panel-perf-jvm" data-tab-target="panel-perf-jvm">
-            <div class="perf-tab-head">
-              <span class="perf-tab-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                  <rect x="9" y="9" width="6" height="6"></rect>
-                  <line x1="9" y1="1" x2="9" y2="4"></line>
-                  <line x1="15" y1="1" x2="15" y2="4"></line>
-                  <line x1="9" y1="20" x2="9" y2="23"></line>
-                  <line x1="15" y1="20" x2="15" y2="23"></line>
-                  <line x1="20" y1="9" x2="23" y2="9"></line>
-                  <line x1="20" y1="14" x2="23" y2="14"></line>
-                  <line x1="1" y1="9" x2="4" y2="9"></line>
-                  <line x1="1" y1="14" x2="4" y2="14"></line>
-                </svg>
-              </span>
-              <h3>JVM 实时运行监控</h3>
-            </div>
-            <p>实时追踪内存分配、堆曲线、GC 状态与底层硬件资源占用，服务器健康状态尽收眼底。</p>
-          </button>
-        </div>
-
-        <div data-panels-for="performance">
-          <div class="tab-panel is-active" id="panel-perf-chunk" role="tabpanel" aria-labelledby="tab-perf-chunk">
-            <div class="showcase-bezel">
-              <div class="showcase-surface">
-                <video
-                  class="managed-video"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="assets/ChunkMap封面帧.png"
-                  aria-label="区块统计与多维地图体检实机演示">
-                  <source src="assets/chunkmap.mp4" type="video/mp4">
-                </video>
-                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+          <!-- Row 4：图左 文右（区块统计与多维地图体检） -->
+          <div class="split-row is-reverse">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>性能与区块 · 多维地图体检</span>
               </div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="panel-perf-profiler" role="tabpanel" aria-labelledby="tab-perf-profiler">
-            <div class="showcase-bezel">
-              <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/Profiler.png" data-caption="CPU 火焰图深度剖析 — 精准定位热点方法与插件调用栈" aria-label="放大查看 CPU 火焰图截图">
-                <img src="assets/Profiler.png" alt="Meow Paw CPU 火焰图性能剖析界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
+              <h2 class="split-title">区块统计与多维地图体检</h2>
+              <p class="split-desc">可视化俯瞰主世界、下界与末地的已加载区块，支持平滑缩放平移，悬停即时查看区块坐标、负载评分与实时实体分布，卡服时一眼锁定异常区块。</p>
+              <div class="meta-tags">
+                <span class="meta-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                    <line x1="8" y1="2" x2="8" y2="18"></line>
+                    <line x1="16" y1="6" x2="16" y2="22"></line>
                   </svg>
-                  点击放大预览
+                  主世界 / 下界 / 末地多维视图
+                </span>
+                <span class="meta-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  悬停直出负载分与实体分布
                 </span>
               </div>
             </div>
-          </div>
 
-          <div class="tab-panel" id="panel-perf-jvm" role="tabpanel" aria-labelledby="tab-perf-jvm">
-            <div class="showcase-bezel">
-              <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/PerformancePage-JVM.png" data-caption="JVM 实时运行监控 — 堆内存曲线、GC 状态与系统硬件指标" aria-label="放大查看 JVM 实时监控截图">
-                <img src="assets/PerformancePage-JVM.png" alt="Meow Paw JVM 实时运行监控界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                  </svg>
-                  点击放大预览
-                </span>
+            <div class="split-media stage-wrap">
+              <div class="ambient-glow" aria-hidden="true"></div>
+              <div class="showcase-bezel">
+                <div class="showcase-surface">
+                  <video
+                    class="managed-video"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="assets/ChunkMap封面帧.png"
+                    aria-label="区块统计与多维地图体检实机演示">
+                    <source src="assets/chunkmap.mp4" type="video/mp4">
+                  </video>
+                  <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+                </div>
               </div>
             </div>
           </div>
+
+          <!-- Row 5：文左 图右（CPU 火焰图深度剖析） -->
+          <div class="split-row">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>性能剖析 · Profiler</span>
+              </div>
+              <h2 class="split-title">CPU 火焰图深度剖析（Profiler）</h2>
+              <p class="split-desc">内置火焰图与热点方法分析，无需借助第三方网页，直接在客户端内把卡顿元凶精准定位到具体插件与调用栈。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/Profiler.png" data-caption="CPU 火焰图深度剖析 — 精准定位热点方法与插件调用栈" aria-label="放大查看 CPU 火焰图截图">
+                  <img src="assets/Profiler.png" alt="Meow Paw CPU 火焰图性能剖析界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 6：图左 文右（JVM 实时运行监控） -->
+          <div class="split-row is-reverse">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>运行监控 · JVM</span>
+              </div>
+              <h2 class="split-title">JVM 实时运行监控</h2>
+              <p class="split-desc">实时追踪内存分配、堆曲线、GC 状态与底层硬件资源占用，服务器健康状态尽收眼底。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/PerformancePage-JVM.png" data-caption="JVM 实时运行监控 — 堆内存曲线、GC 状态与系统硬件指标" aria-label="放大查看 JVM 实时监控截图">
+                  <img src="assets/PerformancePage-JVM.png" alt="Meow Paw JVM 实时运行监控界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ================= 6. 插件生态、可视化配置与自动化 ================= -->
+    <!-- ================= 6. 插件生态、可视化配置与自动化（Row 7 文左 / Row 8 图左 / Row 9 文左 / Row 10 图左） ================= -->
     <section class="section section-white" id="ecosystem">
       <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            <span>生态、配置与自动化</span>
+        <div class="split-stack">
+
+          <!-- Row 7：文左 图右（插件与 Mod 集中管理） -->
+          <div class="split-row">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>扩展生态管理</span>
+              </div>
+              <h2 class="split-title">插件与 Mod 集中管理</h2>
+              <p class="split-desc">统一管理服务端所有扩展，状态、版本与启停一目了然。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/ExtensionManage.png" data-caption="插件与 Mod 集中管理 — 状态、版本与启停一目了然" aria-label="放大查看插件与 Mod 集中管理截图">
+                  <img src="assets/ExtensionManage.png" alt="Meow Paw 插件与 Mod 集中管理界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <h2 class="section-title">理清插件脉络，告别繁琐手改。</h2>
-          <p class="section-desc">从扩展启停、依赖图谱解析到可视化表单与积木脚本，把日常重复且容易出错的配置工作变得清晰直观。</p>
-        </div>
 
-        <div class="gallery-grid">
-          <article class="gallery-card">
-            <div class="card-frame">
-              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/ExtensionManage.png" data-caption="插件与 Mod 集中管理 — 状态、版本与启停一目了然" aria-label="放大查看插件与 Mod 集中管理截图">
-                <img src="assets/ExtensionManage.png" alt="Meow Paw 插件与 Mod 集中管理界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+          <!-- Row 8：图左 文右（全局依赖关系图谱） -->
+          <div class="split-row is-reverse">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>依赖网络洞察</span>
+              </div>
+              <h2 class="split-title">全局依赖关系图谱</h2>
+              <p class="split-desc">自动解析并可视化呈现插件/Mod 之间的依赖网络，前置缺失或循环依赖一眼看穿。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/全局依赖分析.png" data-caption="全局依赖关系图谱 — 自动解析扩展依赖网络与缺失前置" aria-label="放大查看全局依赖关系图谱截图">
+                  <img src="assets/全局依赖分析.png" alt="Meow Paw 全局依赖关系图谱界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
               </div>
             </div>
-            <div class="card-body">
-              <h3>插件与 Mod 集中管理</h3>
-              <p>统一管理服务端所有扩展，状态、版本与启停一目了然。</p>
-            </div>
-          </article>
+          </div>
 
-          <article class="gallery-card">
-            <div class="card-frame">
-              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/全局依赖分析.png" data-caption="全局依赖关系图谱 — 自动解析扩展依赖网络与缺失前置" aria-label="放大查看全局依赖关系图谱截图">
-                <img src="assets/全局依赖分析.png" alt="Meow Paw 全局依赖关系图谱界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+          <!-- Row 9：文左 图右（友好的可视化配置表单） -->
+          <div class="split-row">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>可视化配置表单</span>
+              </div>
+              <h2 class="split-title">友好的可视化配置表单</h2>
+              <p class="split-desc">把密密麻麻的 <code class="inline-code">server.properties</code> 变成清爽直观的带注释表单，告别手改出错。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/友好的serverproperties配置.png" data-caption="友好的可视化配置表单 — server.properties 带注释直观编辑" aria-label="放大查看可视化配置表单截图">
+                  <img src="assets/友好的serverproperties配置.png" alt="Meow Paw 友好的 server.properties 可视化配置界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
               </div>
             </div>
-            <div class="card-body">
-              <h3>全局依赖关系图谱</h3>
-              <p>自动解析并可视化呈现插件/Mod 之间的依赖网络，前置缺失或循环依赖一眼看穿。</p>
-            </div>
-          </article>
+          </div>
 
-          <article class="gallery-card">
-            <div class="card-frame">
-              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/友好的serverproperties配置.png" data-caption="友好的可视化配置表单 — server.properties 带注释直观编辑" aria-label="放大查看可视化配置表单截图">
-                <img src="assets/友好的serverproperties配置.png" alt="Meow Paw 友好的 server.properties 可视化配置界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+          <!-- Row 10：图左 文右（积木式可视化脚本） -->
+          <div class="split-row is-reverse">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>可视化自动化编排</span>
               </div>
-            </div>
-            <div class="card-body">
-              <h3>友好的可视化配置表单</h3>
-              <p>把密密麻麻的 <code class="inline-code">server.properties</code> 变成清爽直观的带注释表单，告别手改出错。</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <div class="card-frame">
-              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/积木化脚本.png" data-caption="积木式可视化脚本（实验性） — 拖拽编排服务器自动化规则" aria-label="放大查看积木式可视化脚本截图">
-                <img src="assets/积木化脚本.png" alt="Meow Paw 积木式可视化脚本界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">放大查看</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="card-title-row">
-                <h3>积木式可视化脚本</h3>
+              <div class="split-title-row">
+                <h2 class="split-title">积木式可视化脚本</h2>
                 <span class="tag-exp">实验性</span>
               </div>
-              <p>通过拖拽事件与逻辑积木编排服务器自动化规则，配合定时任务与 Webhook 联动，让服务器自己干活。</p>
+              <p class="split-desc">通过拖拽事件与逻辑积木编排服务器自动化规则，配合定时任务与 Webhook 联动，让服务器自己干活。</p>
             </div>
-          </article>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/积木化脚本.png" data-caption="积木式可视化脚本（实验性） — 拖拽编排服务器自动化规则" aria-label="放大查看积木式可视化脚本截图">
+                  <img src="assets/积木化脚本.png" alt="Meow Paw 积木式可视化脚本界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- ================= 7. 全量日志流与树状权限体系 ================= -->
+    <!-- ================= 7. 全量日志流与树状权限体系（Row 11 文左 / Row 12 图左） ================= -->
     <section class="section section-subtle" id="ops">
       <div class="container">
-        <div class="section-header">
-          <div class="eyebrow">
-            <span class="dot" aria-hidden="true"></span>
-            <span>审计追溯与团队协作</span>
+        <div class="split-stack">
+
+          <!-- Row 11：文左 图右（实时结构化日志流） -->
+          <div class="split-row">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>运维审计与追溯</span>
+              </div>
+              <h2 class="split-title">实时结构化日志流</h2>
+              <p class="split-desc">实时推送与多维条件回溯检索结合，事件时间精确到服务器 <code class="inline-code">Tick#</code>，一切操作有迹可循。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/日志流.png" data-caption="实时结构化日志流 — 多维回溯检索并精确到服务器 Tick#" aria-label="放大查看实时结构化日志流截图">
+                  <img src="assets/日志流.png" alt="Meow Paw 实时结构化日志流界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <h2 class="section-title">全量日志有迹可循，多人协作边界清晰。</h2>
-          <p class="section-desc">无论是追踪具体到服务器刻度线的运行事件，还是为管理团队分配最小权限边界，核心运维能力开箱即备。</p>
-        </div>
 
-        <div class="gallery-grid">
-          <article class="gallery-card">
-            <div class="card-frame">
-              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/日志流.png" data-caption="实时结构化日志流 — 多维回溯检索并精确到服务器 Tick#" aria-label="放大查看实时结构化日志流截图">
-                <img src="assets/日志流.png" alt="Meow Paw 实时结构化日志流界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+          <!-- Row 12：图左 文右（树状权限下放与多人协作） -->
+          <div class="split-row is-reverse">
+            <div class="split-copy">
+              <div class="eyebrow">
+                <span class="dot" aria-hidden="true"></span>
+                <span>团队协作与分权</span>
+              </div>
+              <h2 class="split-title">树状权限下放与多人协作</h2>
+              <p class="split-desc">权限以树状结构逐级分配，子管理员只能获得上级授予的权限范围，清晰划分团队运维边界。</p>
+            </div>
+
+            <div class="split-media">
+              <div class="showcase-bezel">
+                <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/PermissionManage.png" data-caption="树状权限下放与多人协作 — 逐级授予权限，清晰划分运维边界" aria-label="放大查看树状权限管理截图">
+                  <img src="assets/PermissionManage.png" alt="Meow Paw 树状权限下放与管理界面截图" width="1924" height="1262" loading="lazy">
+                  <span class="zoom-badge" aria-hidden="true">点击放大预览</span>
+                </div>
               </div>
             </div>
-            <div class="card-body">
-              <h3>实时结构化日志流</h3>
-              <p>实时推送与多维条件回溯检索结合，事件时间精确到服务器 <code class="inline-code">Tick#</code>，一切操作有迹可循。</p>
-            </div>
-          </article>
+          </div>
 
-          <article class="gallery-card">
-            <div class="card-frame">
-              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/PermissionManage.png" data-caption="树状权限下放与多人协作 — 逐级授予权限，清晰划分运维边界" aria-label="放大查看树状权限管理截图">
-                <img src="assets/PermissionManage.png" alt="Meow Paw 树状权限下放与管理界面截图" width="1924" height="1262" loading="lazy">
-                <span class="zoom-badge" aria-hidden="true">放大查看</span>
-              </div>
-            </div>
-            <div class="card-body">
-              <h3>树状权限下放与多人协作</h3>
-              <p>权限以树状结构逐级分配，子管理员只能获得上级授予的权限范围，清晰划分团队运维边界。</p>
-            </div>
-          </article>
         </div>
 
         <div class="pills-strip" aria-label="更多内置工作台能力">
@@ -2079,7 +2006,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                <span>原生桌面端响应速度，支持系统级文件双向拖拽与全局快捷键</span>
+                <span>原生桌面端响应速度，支持系统级文件拖拽传输与全局快捷键</span>
               </li>
             </ul>
           </div>
@@ -2276,11 +2203,6 @@
       /* ---------- 2. 视频视口自动播放与手动控制 ---------- */
       var videos = Array.prototype.slice.call(document.querySelectorAll("video.managed-video"));
 
-      function isVideoPanelVisible(video) {
-        var panel = video.closest(".tab-panel");
-        return !panel || panel.classList.contains("is-active");
-      }
-
       function updateVideoButton(video) {
         var surface = video.closest(".showcase-surface");
         if (!surface) return;
@@ -2330,8 +2252,7 @@
         var videoObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             var video = entry.target;
-            video.dataset.inView = String(entry.isIntersecting);
-            if (entry.isIntersecting && isVideoPanelVisible(video) && video.dataset.userPaused !== "true") {
+            if (entry.isIntersecting && video.dataset.userPaused !== "true") {
               safePlay(video);
             } else {
               video.pause();
@@ -2344,46 +2265,7 @@
         });
       }
 
-      /* ---------- 3. 交互 Tab 切换（文件传输 & 性能剖析） ---------- */
-      var tabGroups = document.querySelectorAll("[data-tab-group]");
-      tabGroups.forEach(function (group) {
-        var groupName = group.getAttribute("data-tab-group");
-        var tabs = Array.prototype.slice.call(group.querySelectorAll("[data-tab-target]"));
-        var panelContainer = document.querySelector('[data-panels-for="' + groupName + '"]');
-        if (!panelContainer) return;
-        var panels = Array.prototype.slice.call(panelContainer.querySelectorAll(".tab-panel"));
-
-        tabs.forEach(function (tab) {
-          tab.addEventListener("click", function () {
-            var targetId = tab.getAttribute("data-tab-target");
-
-            tabs.forEach(function (t) {
-              var active = t === tab;
-              t.classList.toggle("is-active", active);
-              t.setAttribute("aria-selected", String(active));
-            });
-
-            panels.forEach(function (panel) {
-              var active = panel.id === targetId;
-              panel.classList.toggle("is-active", active);
-
-              var vid = panel.querySelector("video.managed-video");
-              if (!vid) return;
-              if (active) {
-                vid.currentTime = 0;
-                vid.dataset.userPaused = "false";
-                if (!prefersReducedMotion) {
-                  safePlay(vid);
-                }
-              } else {
-                vid.pause();
-              }
-            });
-          });
-        });
-      });
-
-      /* ---------- 4. 导航滚动高亮 ---------- */
+      /* ---------- 3. 导航滚动高亮 ---------- */
       var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
       var sectionMap = navLinks.map(function (link) {
         var id = link.getAttribute("href").slice(1);
@@ -2405,7 +2287,7 @@
         });
       }
 
-      /* ---------- 5. 灯箱大图预览（Lightbox） ---------- */
+      /* ---------- 4. 灯箱大图预览（Lightbox） ---------- */
       var lightbox = document.getElementById("lightbox");
       var lightboxImg = document.getElementById("lightboxImg");
       var lightboxCaption = document.getElementById("lightboxCaption");
@@ -2467,7 +2349,7 @@
         });
       }
 
-      /* ---------- 6. 早期版本弹窗 ---------- */
+      /* ---------- 5. 早期版本弹窗 ---------- */
       var earlyModal = document.getElementById("earlyModal");
       var earlyBtn = document.getElementById("earlyAccessBtn");
       var earlyClose = document.getElementById("earlyModalClose");
@@ -2500,7 +2382,7 @@
         });
       }
 
-      /* ---------- 7. 键盘快捷键 ---------- */
+      /* ---------- 6. 键盘快捷键 ---------- */
       document.addEventListener("keydown", function (e) {
         if (lightbox.classList.contains("is-open")) {
           if (e.key === "Escape") closeLightbox();
