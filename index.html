@@ -12,822 +12,2512 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
-  <title>Meow Paw — Minecraft 服务器桌面管理客户端</title>
-  <meta name="description" content="Meow Paw 是原生桌面客户端形态的 Minecraft 服务器管理工具：安装、输入密码，剩下的一条自建加密通道替你处理。无需部署 Web 面板，无需申请证书。">
-  <meta name="theme-color" content="#FAF8F6">
+  <title>Meow Paw — 原生跨平台 Minecraft 服务器桌面管理客户端</title>
+  <meta name="description" content="把 Minecraft 服务器管理，做到 IDE 级顺手。原生跨平台桌面客户端，通过端到端加密通道直连轻量单进程 RMSC，无需部署 Web 面板、数据库与 SSL 证书。">
+  <meta name="theme-color" content="#FFFFFF">
+
   <style>
-    /* ============================================================
-   Meow Paw · 官网 v3 — 纸与玫瑰（Paper & Rose）
-   纸感底色 / 墨色两级 / 1px 发丝线 / 单一玫瑰粉点缀 / 零渐变 / 零 emoji
-   ============================================================ */
+    /* ==========================================================================
+       Meow Paw — Official Website (Light Flagship Architecture)
+       Pure White & Cool Stone surfaces / High-contrast Graphite ink /
+       Rose Pink brand accent / Subtle Ambient Mesh Glow / Zero Emoji
+       ========================================================================== */
     :root {
-      --paper: #FAF8F6;
-      --surface: #FFFFFF;
-      --hero-bg: #F6EDF1;
-      --line: #E7E2DC;
-      --line-strong: #D5CFC7;
-      --ink: #201D1A;
-      --ink-2: #6E675F;
-      --accent: #D6557F;
-      --accent-deep: #B23A63;
-      --accent-soft: #FBE9F0;
-      --term-bg: #232022;
-      --term-fg: #EDE9E3;
-      --term-dim: #A39B92;
+      --bg-white: #FFFFFF;
+      --bg-subtle: #F7F8FA;
+      --bg-muted: #F2F4F8;
+
+      --ink: #111318;
+      --ink-secondary: #555B68;
+      --ink-tertiary: #7B8293;
+
+      --brand: #D6557F;
+      --brand-bright: #E04F7D;
+      --brand-hover: #BE3E68;
+      --brand-soft: rgba(214, 85, 127, 0.09);
+      --brand-border: rgba(214, 85, 127, 0.28);
+
+      --hairline: rgba(17, 19, 24, 0.08);
+      --hairline-strong: rgba(17, 19, 24, 0.14);
+
+      --frame-outer-bg: rgba(17, 19, 24, 0.032);
+      --frame-shadow:
+        0 28px 68px -20px rgba(17, 19, 24, 0.14),
+        0 10px 24px -8px rgba(17, 19, 24, 0.07),
+        0 2px 6px -1px rgba(17, 19, 24, 0.04);
+      --card-shadow:
+        0 12px 32px -12px rgba(17, 19, 24, 0.08),
+        0 2px 6px -1px rgba(17, 19, 24, 0.03);
+
+      --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+
+      --container: 1180px;
+      --nav-height: 64px;
     }
 
-    * {
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box
     }
 
     html {
-      scroll-behavior: smooth
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 20px);
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
-      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-      background: var(--paper);
+      font-family: var(--font-sans);
+      background: var(--bg-white);
       color: var(--ink);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      line-height: 1.6;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
     }
 
     ::selection {
-      background: var(--accent);
-      color: #fff
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
     }
 
     a {
-      color: var(--accent);
-      text-decoration: none
+      color: inherit;
+      text-decoration: none;
     }
 
-    a:hover {
-      color: var(--accent-deep)
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
     }
 
     .mono {
-      font-family: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace
+      font-family: var(--font-mono);
     }
 
-    .wrap {
-      max-width: 1120px;
+    .container {
+      width: 100%;
+      max-width: var(--container);
       margin: 0 auto;
-      padding: 0 32px
+      padding: 0 32px;
     }
 
-    /* ---------- 顶栏 ---------- */
-    header.top {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--hero-bg);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .top-in {
-      display: flex;
-      align-items: center;
-      height: 60px;
-      gap: 36px
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-weight: 650;
-      font-size: 16.5px;
-      color: var(--ink)
-    }
-
-    .brand img {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px
-    }
-
-    nav {
-      display: flex;
-      gap: 26px;
-      margin-left: 12px
-    }
-
-    nav a {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      font-weight: 500
-    }
-
-    nav a:hover {
-      color: var(--ink)
-    }
-
-    .top-cta {
-      margin-left: auto;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #fff !important;
-      background: var(--accent);
-      padding: 8px 18px;
-      border-radius: 5px
-    }
-
-    .top-cta:hover {
-      background: var(--accent-deep)
-    }
-
-    @media(max-width:760px) {
-      nav {
-        display: none
+    @media (max-width: 640px) {
+      .container {
+        padding: 0 20px;
       }
     }
 
-    /* ---------- Hero ---------- */
-    .hero {
-      background: var(--hero-bg);
-      border-bottom: 1px solid var(--line)
-    }
-
-    .hero-in {
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      gap: 64px;
-      padding: 84px 0 72px;
-      align-items: center
-    }
-
-    @media(max-width:960px) {
-      .hero-in {
-        grid-template-columns: 1fr;
-        gap: 44px;
-        padding: 64px 0 56px
-      }
-    }
-
-    .wordmark h1 {
-      font-family: "Cascadia Code", "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
-      font-size: clamp(46px, 6.4vw, 76px);
-      font-weight: 750;
-      letter-spacing: -.03em;
-      line-height: 1.05;
-      white-space: nowrap;
-      margin-top: 8px;
-    }
-
-    .caret {
-      display: inline-block;
-      width: 2px;
-      height: .92em;
-      background: var(--ink);
-      vertical-align: -.1em;
-      margin-left: .06em;
-      animation: blink 1.1s steps(1) infinite
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0
-      }
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      .caret {
-        animation: none
-      }
-    }
-
-    /* Hero 右：正片叠底大 Logo */
-    .hero-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center
-    }
-
-    .hero-logo img {
-      width: min(100%, 380px);
-      height: auto;
-      mix-blend-mode: multiply;
-    }
-
-    @media(max-width:960px) {
-      .hero-logo img {
-        width: min(64vw, 300px)
-      }
-    }
-
-    .tagline {
-      margin-top: 18px;
-      font-size: clamp(20px, 2.4vw, 28px);
-      font-weight: 650;
-      letter-spacing: -.01em;
-      line-height: 1.35
-    }
-
-    .hero .sub {
-      margin-top: 16px;
-      font-size: 15.5px;
-      color: var(--ink-2);
-      max-width: 500px
-    }
-
-    .hero .sub b {
-      color: var(--ink);
-      font-weight: 600
-    }
-
-    .hero-btns {
-      display: flex;
-      gap: 12px;
-      margin-top: 30px;
-      flex-wrap: wrap
-    }
-
+    /* ---------- Buttons ---------- */
     .btn {
       display: inline-flex;
       align-items: center;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 5px;
-      padding: 11px 24px
-    }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #fff
-    }
-
-    .btn.primary:hover {
-      background: var(--accent-deep)
-    }
-
-    .btn.ghost {
-      border: 1px solid var(--line-strong);
-      color: var(--ink);
-      background: var(--surface)
-    }
-
-    .btn.ghost:hover {
-      border-color: var(--ink-2)
-    }
-
-    /* ---------- 区块通用 ---------- */
-    section.block {
-      border-bottom: 1px solid var(--line);
-      padding: 88px 0
-    }
-
-    .sec-head {
-      display: flex;
-      align-items: baseline;
-      gap: 18px;
-      flex-wrap: wrap
-    }
-
-    .sec-no {
-      font-size: 12px;
-      color: var(--accent);
-      letter-spacing: .18em;
-      font-weight: 600
-    }
-
-    .sec-head h2 {
-      font-size: clamp(26px, 3.4vw, 36px);
-      font-weight: 700;
-      letter-spacing: -.02em;
-      line-height: 1.25
-    }
-
-    .sec-lead {
-      margin-top: 14px;
-      color: var(--ink-2);
-      font-size: 15px;
-      max-width: 560px
-    }
-
-    /* ---------- 01 差异对比双栏 ---------- */
-    .vs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      margin-top: 48px;
-      border: 1px solid var(--line);
-      background: var(--surface)
-    }
-
-    @media(max-width:860px) {
-      .vs {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .vs-col {
-      padding: 32px 32px 28px
-    }
-
-    .vs-col+.vs-col {
-      border-left: 1px solid var(--line)
-    }
-
-    @media(max-width:860px) {
-      .vs-col+.vs-col {
-        border-left: none;
-        border-top: 1px solid var(--line)
-      }
-    }
-
-    .vs-col .tag {
-      font-size: 11px;
-      letter-spacing: .2em;
-      font-weight: 600;
-      color: var(--ink-2)
-    }
-
-    .vs-col.us .tag {
-      color: var(--accent)
-    }
-
-    .vs-col h3 {
-      font-size: 18px;
-      font-weight: 650;
-      margin-top: 8px
-    }
-
-    .flow {
-      margin-top: 18px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 12px;
-      color: var(--ink-2);
-      background: var(--paper)
-    }
-
-    .vs-col.us .flow {
-      border-color: var(--line-strong);
-      color: var(--ink)
-    }
-
-    .flow b {
-      color: var(--ink);
-      font-weight: 600
-    }
-
-    .flow .enc {
-      color: var(--accent);
-      font-weight: 600
-    }
-
-    .vs ul {
-      list-style: none;
-      margin-top: 20px
-    }
-
-    .vs li {
-      padding: 10px 0 10px 18px;
-      border-top: 1px solid var(--line);
-      font-size: 13.5px;
-      color: var(--ink-2);
-      position: relative
-    }
-
-    .vs li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 17px;
-      width: 7px;
-      height: 7px;
-      background: var(--line-strong)
-    }
-
-    .vs-col.us li {
-      color: var(--ink)
-    }
-
-    .vs-col.us li::before {
-      background: var(--accent)
-    }
-
-    /* ---------- 02 特性 ---------- */
-    .feats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      margin-top: 48px;
-      border: 1px solid var(--line);
-      background: var(--surface)
-    }
-
-    @media(max-width:920px) {
-      .feats {
-        grid-template-columns: repeat(2, 1fr)
-      }
-    }
-
-    @media(max-width:620px) {
-      .feats {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .feat {
-      padding: 28px 26px 24px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: -1px;
-      display: flex;
-      flex-direction: column
-    }
-
-    .feat .no {
-      font-size: 12px;
-      color: var(--accent);
-      font-weight: 600;
-      letter-spacing: .12em
-    }
-
-    .feat h3 {
-      font-size: 16.5px;
-      font-weight: 650;
-      margin-top: 10px
-    }
-
-    .feat p {
-      font-size: 13px;
-      color: var(--ink-2);
-      margin-top: 8px;
-      flex: 1
-    }
-
-    .badge {
-      display: inline-block;
-      margin-top: 14px;
-      align-self: flex-start;
-      font-size: 11px;
-      letter-spacing: .06em;
-      padding: 3px 9px;
-      border-radius: 4px;
-      border: 1px solid var(--line-strong);
-      color: var(--ink-2);
-      font-weight: 600
-    }
-
-    .badge.done {
-      border-color: var(--accent);
-      color: var(--accent)
-    }
-
-    .badge.plan {
-      border-style: dashed
-    }
-
-    /* ---------- 03 安全 ---------- */
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 48px;
-      border: 1px solid var(--line);
-      background: var(--surface)
-    }
-
-    @media(max-width:920px) {
-      .steps {
-        grid-template-columns: repeat(2, 1fr)
-      }
-    }
-
-    @media(max-width:560px) {
-      .steps {
-        grid-template-columns: 1fr
-      }
-    }
-
-    .step {
-      padding: 26px 24px 22px;
-      border-right: 1px solid var(--line)
-    }
-
-    .step:nth-child(2n) {
-      border-right: none
-    }
-
-    @media(min-width:921px) {
-      .step:nth-child(2n) {
-        border-right: 1px solid var(--line)
-      }
-
-      .step:last-child {
-        border-right: none
-      }
-    }
-
-    .step .n {
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: .18em;
-      font-weight: 600
-    }
-
-    .step h3 {
-      font-size: 15.5px;
-      font-weight: 650;
-      margin-top: 8px
-    }
-
-    .step p {
-      font-size: 12.5px;
-      color: var(--ink-2);
-      margin-top: 8px
-    }
-
-    .sec-note {
-      margin-top: 18px;
-      font-size: 12px;
-      color: var(--ink-2)
-    }
-
-    /* ---------- 05 下载 ---------- */
-    .dl {
-      text-align: center
-    }
-
-    .dl h2 {
-      font-size: clamp(28px, 4vw, 42px);
-      font-weight: 750;
-      letter-spacing: -.02em
-    }
-
-    .dl p {
-      margin: 16px auto 0;
-      color: var(--ink-2);
-      font-size: 15px;
-      max-width: 460px
-    }
-
-    .dl-btns {
-      display: flex;
-      gap: 12px;
       justify-content: center;
-      margin-top: 32px;
-      flex-wrap: wrap
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
     }
 
-    .dl-meta {
-      margin-top: 22px;
-      font-size: 12px;
-      color: var(--ink-2);
-      letter-spacing: .08em
+    .btn-primary {
+      background: linear-gradient(180deg, var(--brand-bright) 0%, var(--brand) 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 1px 2px rgba(17, 19, 24, 0.12),
+        0 6px 18px -4px rgba(214, 85, 127, 0.42);
     }
 
-    /* ---------- 页脚 ---------- */
-    footer {
-      padding: 34px 0 40px
+    .btn-primary:hover {
+      background: linear-gradient(180deg, var(--brand) 0%, var(--brand-hover) 100%);
+      box-shadow:
+        0 2px 4px rgba(17, 19, 24, 0.14),
+        0 10px 24px -4px rgba(214, 85, 127, 0.48);
+      transform: translateY(-1px);
     }
 
-    .foot-in {
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.04);
+    }
+
+    .btn-secondary:hover {
+      background: #FFFFFF;
+      border-color: rgba(17, 19, 24, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13.5px;
+      border-radius: 8px;
+    }
+
+    /* ---------- Sticky Glassmorphic Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(18px);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: var(--ink);
+      background: rgba(17, 19, 24, 0.045);
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
-      color: var(--ink-2)
+      flex-shrink: 0;
     }
 
-    .foot-in img {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      background: #FFFFFF;
     }
 
-    .foot-in .sep {
-      color: var(--line-strong);
-      margin: 0 4px
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--nav-height) 0 auto 0;
+      z-index: 99;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 16px 20px 20px;
+      box-shadow: 0 20px 40px -12px rgba(17, 19, 24, 0.12);
     }
 
-    .meow {
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer nav a {
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .mobile-drawer nav a:hover {
+      background: var(--bg-subtle);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-actions .btn-sm {
+        padding: 0 12px;
+        font-size: 13px;
+      }
+    }
+
+    /* ---------- Ambient Mesh Glow ---------- */
+    .stage-wrap {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .ambient-glow {
+      position: absolute;
+      inset: -44px -32px -28px;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 40px;
+      filter: blur(52px);
+      opacity: 0.85;
+      background:
+        radial-gradient(46% 52% at 24% 34%, rgba(224, 79, 125, 0.17) 0%, rgba(224, 79, 125, 0) 72%),
+        radial-gradient(46% 54% at 78% 38%, rgba(146, 122, 232, 0.16) 0%, rgba(146, 122, 232, 0) 72%),
+        radial-gradient(40% 44% at 50% 74%, rgba(214, 85, 127, 0.08) 0%, rgba(214, 85, 127, 0) 70%);
+    }
+
+    /* ---------- Showcase Bezel Frame ---------- */
+    .showcase-bezel {
+      position: relative;
+      padding: 8px;
+      border-radius: 19px;
+      background: var(--frame-outer-bg);
+      border: 1px solid var(--hairline);
+      box-shadow: var(--frame-shadow);
+    }
+
+    .showcase-surface {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 19, 24, 0.085);
+    }
+
+    .showcase-surface img,
+    .showcase-surface video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Clickable Lightbox Zoom Trigger */
+    .zoomable {
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(17, 19, 24, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .zoomable:hover .zoom-badge,
+    .zoomable:focus-visible .zoom-badge {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle video playback status indicator */
+    .video-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      cursor: pointer;
+    }
+
+    .showcase-surface:hover .video-badge,
+    .video-badge:focus-visible,
+    .video-badge[data-paused="true"] {
+      opacity: 1;
+    }
+
+    /* ---------- Sections General ---------- */
+    .section {
+      padding: 104px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-white {
+      background: var(--bg-white);
+    }
+
+    .section-subtle {
+      background: var(--bg-subtle);
+    }
+
+    .section-muted {
+      background: var(--bg-muted);
+    }
+
+    .section-header {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    .section-header.centered {
       margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 550;
+      letter-spacing: 0.01em;
+      box-shadow: 0 1px 2px rgba(17, 19, 24, 0.03);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 750;
+      letter-spacing: -0.028em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 72px 0;
+      }
+
+      .section-header {
+        margin-bottom: 34px;
+      }
+
+      .section-desc {
+        font-size: 15px;
+      }
+    }
+
+    /* ---------- 2. Hero Section ---------- */
+    .hero {
+      position: relative;
+      padding: 76px 0 96px;
+      background:
+        radial-gradient(64% 46% at 50% 0%, rgba(224, 79, 125, 0.065) 0%, rgba(224, 79, 125, 0) 70%),
+        linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-copy {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--brand-border);
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink-secondary);
+      box-shadow: 0 2px 10px -2px rgba(214, 85, 127, 0.12);
+    }
+
+    .hero-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+      box-shadow: 0 0 0 3px rgba(214, 85, 127, 0.18);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      margin-top: 24px;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .hero-title .accent-word {
+      color: var(--brand);
+    }
+
+    .hero-sub {
+      margin: 22px auto 0;
+      max-width: 670px;
+      font-size: clamp(15.5px, 1.5vw, 17.5px);
+      line-height: 1.72;
+      color: var(--ink-secondary);
+    }
+
+    .hero-actions {
+      margin-top: 32px;
       display: flex;
       align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--ink-2)
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .meow b {
-      color: var(--accent);
-      font-weight: 600
+    .hero-stage {
+      margin-top: 56px;
+      max-width: 1080px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 52px 0 68px;
+      }
+
+      .hero-stage {
+        margin-top: 40px;
+      }
+
+      .hero-pill {
+        font-size: 12px;
+        padding: 5px 12px;
+      }
+    }
+
+    /* ---------- 3. GlobalSearch Section ---------- */
+    .shortcut-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline-strong);
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink-secondary);
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(17, 19, 24, 0.04);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F4F8 100%);
+      border: 1px solid rgba(17, 19, 24, 0.14);
+      box-shadow: 0 1px 0 rgba(17, 19, 24, 0.08);
+    }
+
+    .kbd-plus {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    .shortcut-label {
+      margin-left: 4px;
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .gs-highlights {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gs-item {
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.025);
+    }
+
+    .gs-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gs-item h3 {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .gs-item p {
+      margin-top: 5px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 860px) {
+      .gs-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- 4. File Transfer (Segmented Control) ---------- */
+    .segment-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      border: 1px solid var(--hairline);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.is-active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow:
+        0 2px 8px rgba(17, 19, 24, 0.08),
+        0 0 0 1px rgba(17, 19, 24, 0.05);
+    }
+
+    .seg-btn.is-active svg {
+      color: var(--brand);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+      animation: panelFade 0.28s ease;
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stage-caption {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--ink-tertiary);
+    }
+
+    /* ---------- 5. Performance & ChunkMap (Interactive Feature Tabs) ---------- */
+    .perf-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .perf-tab {
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--hairline);
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .perf-tab::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: var(--brand);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .perf-tab:hover {
+      background: #FFFFFF;
+      border-color: var(--hairline-strong);
+    }
+
+    .perf-tab.is-active {
+      background: #FFFFFF;
+      border-color: var(--brand-border);
+      box-shadow: var(--card-shadow);
+    }
+
+    .perf-tab.is-active::before {
+      opacity: 1;
+    }
+
+    .perf-tab-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .perf-tab-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .perf-tab.is-active .perf-tab-icon {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .perf-tab h3 {
+      font-size: 15px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .perf-tab p {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 920px) {
+      .perf-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- 6. Ecosystem 2x2 Gallery ---------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      border-color: var(--hairline-strong);
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 44px -16px rgba(17, 19, 24, 0.12),
+        0 4px 10px -2px rgba(17, 19, 24, 0.05);
+    }
+
+    .card-frame {
+      padding: 7px;
+      border-radius: 14px;
+      background: var(--frame-outer-bg);
+      border: 1px solid var(--hairline);
+    }
+
+    .card-media {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(17, 19, 24, 0.075);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.32s ease;
+    }
+
+    .gallery-card:hover .card-media img {
+      transform: scale(1.012);
+    }
+
+    .card-body {
+      padding: 20px 8px 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-body h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .tag-exp {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+    }
+
+    .card-body p {
+      margin-top: 8px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-muted);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    @media (max-width: 820px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- 7. Logs & Permissions + Feature Pills ---------- */
+    .pills-strip {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pills-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-tertiary);
+      white-space: nowrap;
+    }
+
+    .pills-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink);
+    }
+
+    .feature-pill svg {
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 960px) {
+      .pills-list {
+        justify-content: flex-start;
+      }
+    }
+
+    /* ---------- 8. Architecture Comparison & Zero-Trust Security ---------- */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .arch-card {
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .arch-card.is-highlight {
+      border-color: var(--brand-border);
+      background:
+        radial-gradient(85% 65% at 100% 0%, rgba(214, 85, 127, 0.065) 0%, rgba(214, 85, 127, 0) 70%),
+        #FFFFFF;
+      box-shadow:
+        0 18px 42px -18px rgba(214, 85, 127, 0.2),
+        0 2px 6px rgba(17, 19, 24, 0.03);
+    }
+
+    .arch-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline);
+    }
+
+    .arch-card.is-highlight .arch-badge {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: var(--brand-border);
+    }
+
+    .arch-card h3 {
+      margin-top: 14px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .arch-flow {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .arch-card.is-highlight .arch-flow {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: var(--brand-border);
+      color: var(--ink);
+    }
+
+    .arch-flow strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .arch-flow .flow-enc {
+      color: var(--brand);
+      font-weight: 650;
+    }
+
+    .arch-list {
+      list-style: none;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .arch-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .arch-card.is-highlight .arch-list li {
+      color: var(--ink);
+    }
+
+    .arch-list svg {
+      margin-top: 3px;
+      flex-shrink: 0;
+      color: var(--ink-tertiary);
+    }
+
+    .arch-card.is-highlight .arch-list svg {
+      color: var(--brand);
+    }
+
+    @media (max-width: 820px) {
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .arch-card {
+        padding: 24px;
+      }
+    }
+
+    /* Zero-Trust 4-step cards */
+    .trust-block {
+      margin-top: 40px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .trust-card {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .trust-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .trust-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+    }
+
+    .trust-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trust-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .trust-card p {
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .trust-footnote {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    @media (max-width: 980px) {
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- 9. Bottom CTA & Footer ---------- */
+    .cta-section {
+      position: relative;
+      padding: 108px 0;
+      text-align: center;
+      background:
+        radial-gradient(58% 72% at 50% 50%, rgba(224, 79, 125, 0.11) 0%, rgba(146, 122, 232, 0.05) 45%, rgba(255, 255, 255, 0) 75%),
+        #FFFFFF;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .cta-title {
+      font-size: clamp(32px, 4.4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .cta-sub {
+      margin: 18px auto 0;
+      max-width: 520px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+
+    .cta-actions {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta-platforms {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .cta-platforms span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .site-footer {
+      background: var(--bg-subtle);
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-left img {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+    }
+
+    .footer-left strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .footer-sep {
+      color: rgba(17, 19, 24, 0.22);
+    }
+
+    .footer-meow {
+      color: var(--brand);
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------- Lightbox Modal ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(17, 19, 24, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: min(1440px, 94vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-img-wrap {
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: calc(88vh - 54px);
+      width: auto;
+      height: auto;
+      border-radius: 9px;
+      background: #FFFFFF;
+    }
+
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 13.5px;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lb-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.16s ease;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ---------- Early Access Modal ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(17, 19, 24, 0.44);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 440px;
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      box-shadow: 0 32px 72px -18px rgba(17, 19, 24, 0.24);
+      transform: translateY(8px);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.is-open .modal-dialog {
+      transform: translateY(0);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .modal-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-secondary);
+      border: 1px solid var(--hairline);
+    }
+
+    .modal-close:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .modal-body {
+      margin-top: 18px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    .modal-meta {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .modal-foot {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ---------- Reduced Motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- ================= 顶栏 ================= -->
-  <header class="top">
-    <div class="wrap top-in">
+  <!-- ================= 1. 顶部导航栏 ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
       <a class="brand" href="#top">
         <img src="MeowPawLogo.png" alt="Meow Paw Logo">
-        Meow Paw</a>
-      <nav>
-        <a href="#why">差异</a>
-        <a href="#features">特性</a>
-        <a href="#security">安全</a>
+        <span>Meow Paw</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#global-search">全局搜索</a>
+        <a href="#file-transfer">文件传输</a>
+        <a href="#performance">性能与区块</a>
+        <a href="#ecosystem">生态与运维</a>
+        <a href="#security">安全架构</a>
       </nav>
-      <a class="top-cta" href="#download">获取早期版本</a>
-      <a href="#">登录（功能正在开发中）</a>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#early-access">获取早期版本</a>
+        <button class="menu-toggle" type="button" id="menuToggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ================= Hero ================= -->
-  <section class="hero" id="top">
-    <div class="wrap hero-in">
-      <div>
-        <div class="wordmark">
-          <h1><span id="tw"></span><span class="caret" id="caret"></span></h1>
-        </div>
-        <p class="tagline">服务器管理，从浏览器里拿出来。</p>
-        <p class="sub">Meow Paw 是原生桌面客户端，直连服务器上的 <b>RMSC</b> 常驻进程。
-          无需部署 Web 面板，无需申请证书——
-          一条自建加密通道，就是你和服务器之间的全部。</p>
-        <div class="hero-btns">
-          <a class="btn primary" href="#download">获取早期版本</a>
-          <a class="btn ghost" href="#why">了解不同之处</a>
-        </div>
-      </div>
-      <div class="hero-logo">
-        <img src="MeowPawLogo.png" alt="Meow Paw Logo">
-      </div>
-    </div>
-  </section>
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav aria-label="移动端导航">
+      <a href="#global-search">全局搜索</a>
+      <a href="#file-transfer">文件传输</a>
+      <a href="#performance">性能与区块</a>
+      <a href="#ecosystem">生态与运维</a>
+      <a href="#security">安全架构</a>
+      <a href="#early-access">获取早期版本</a>
+    </nav>
+  </div>
 
-  <!-- ================= 01 差异 ================= -->
-  <section class="block" id="why">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-no mono">01 — 差异</span>
-        <h2>不是更好的面板。<br>是另一种选择。</h2>
-      </div>
-      <p class="sec-lead">Web 面板胜在随时随地打开浏览器就能用。Meow Paw 则面向另一类腐竹：
-        希望管理工具常驻桌面、像本地软件一样跟手，服务器上少装一样东西、少维护一个服务。</p>
-      <div class="vs">
-        <div class="vs-col">
-          <div class="tag mono">WEB 面板 · 现有方案</div>
-          <h3>浏览器 → 面板 → 服务器</h3>
-          <div class="flow mono">浏览器 → HTTPS → <b>面板服务 + 数据库</b> → 服务器进程</div>
-          <ul>
-            <li>打开浏览器就能用，换设备无需安装</li>
-            <li>需要在服务器上部署并长期维护面板与数据库</li>
-            <li>面板端口、证书续期是持续的运维项</li>
-            <li>传输加密止于面板，面板可见全部管理数据</li>
-          </ul>
-        </div>
-        <div class="vs-col us">
-          <div class="tag mono">MEOW PAW · 本方案</div>
-          <h3>桌面客户端 → 服务器</h3>
-          <div class="flow mono">Meow Paw → <span class="enc">端到端加密</span> → <b>RMSC 单进程</b> → 服务器进程</div>
-          <ul>
-            <li>桌面客户端随开随用，操作跟手、可离线待命</li>
-            <li>服务器上只多一个 RMSC 常驻进程，无面板无数据库</li>
-            <li>无证书依赖——加密内建于连接本身，不外包给 TLS</li>
-            <li>加密止于你的设备与服务器，中间没有第三点</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main id="top">
 
-  <!-- ================= 02 特性 ================= -->
-  <section class="block" id="features">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-no mono">02 — 特性</span>
-        <h2>管服务器，也可以很享受</h2>
-      </div>
-      <p class="sec-lead">从日常操作到深度运维，每一项都冲着「少敲几个字、少开几个窗口」去设计。</p>
-      <div class="feats">
-        <div class="feat"><span class="no mono">01</span>
-          <h3>远程控制台</h3>
-          <p>控制台走单独加密的专属通道，与日常管理指令互不干扰；输入输出实时直达。</p>
-          <span class="badge done">通道已验证 · 联调中</span>
-        </div>
-        <div class="feat"><span class="no mono">02</span>
-          <h3>全局文档搜索</h3>
-          <p>双击 Shift 呼出搜索器，在上百个配置文件里秒级定位想要的条目，支持按目录等条件过滤。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-        <div class="feat"><span class="no mono">03</span>
-          <h3>会学习的命令输入</h3>
-          <p>长命令可以起短名，敲两个字母就替换成完整指令；推荐顺序按你的使用频率排，越常用越靠前。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-        <div class="feat"><span class="no mono">04</span>
-          <h3>配置文件可视化</h3>
-          <p>密密麻麻的 YAML 变成一张清爽的表单，每项配置连同官方注释一起呈现，改完即生效。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-        <div class="feat"><span class="no mono">05</span>
-          <h3>区块体检</h3>
-          <p>哪个区块最卡、哪个区块里有人，一查便知——卡服的时候不用再满世界猜。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-        <div class="feat"><span class="no mono">06</span>
-          <h3>全量日志追溯</h3>
-          <p>服务器上发生的每件事都记录在案，谁动过什么、什么时候，全部有迹可循。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-        <div class="feat"><span class="no mono">07</span>
-          <h3>树状权限下放</h3>
-          <p>权限像树一样逐级下放：只能从自己有的权限里分给别人，下层操作还能设置需经上层批准。</p>
-          <span class="badge">权限层设计中</span>
-        </div>
-        <div class="feat"><span class="no mono">08</span>
-          <h3>服务器快照</h3>
-          <p>一键给整个服务器留个影，出事随时回滚——备份这件事不该靠自觉。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-        <div class="feat"><span class="no mono">09</span>
-          <h3>积木式自动化</h3>
-          <p>拖积木拼出「当某件事发生时，自动执行什么」，再配上 Webhook，你的服务器会自己干活。</p>
-          <span class="badge plan">规划中</span>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- ================= 2. Hero 首屏 ================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="hero-pill-dot" aria-hidden="true"></span>
+            <span>原生桌面客户端 · 直连 RMSC 单进程 · 端到端加密</span>
+          </div>
 
-  <!-- ================= 03 安全 ================= -->
-  <section class="block" id="security">
-    <div class="wrap">
-      <div class="sec-head"><span class="sec-no mono">03 — 安全</span>
-        <h2>不信任网络，默认所有人都在偷听</h2>
-      </div>
-      <p class="sec-lead">Meow Paw 的安全不外包给 TLS 或"面板后面反正有防火墙"。
-        从密码到每一条消息，信任链条上没有第三点。</p>
-      <div class="steps">
-        <div class="step"><span class="n mono">STEP 1</span>
-          <h3>密码不出本机</h3>
-          <p>密码只在你自己的电脑上参与计算，网络上永远看不到它——谁都拦不走。</p>
-        </div>
-        <div class="step"><span class="n mono">STEP 2</span>
-          <h3>密钥定时更换</h3>
-          <p>连接密钥像动态口令一样定时刷新，截获一把旧钥匙，下一秒就已经失效。</p>
-        </div>
-        <div class="step"><span class="n mono">STEP 3</span>
-          <h3>双向身份确认</h3>
-          <p>连接建立时双方互相核验身份，任何第三方都无法冒充其中的任何一边。</p>
-        </div>
-        <div class="step"><span class="n mono">STEP 4</span>
-          <h3>每条消息都有封条</h3>
-          <p>每条数据自带完整性与顺序校验，被篡改、重放或调换顺序的消息一律拒收。</p>
-        </div>
-      </div>
-      <p class="sec-note">以上为便于理解的设计思路说明，具体实现细节不予公开。</p>
-    </div>
-  </section>
+          <h1 class="hero-title">把 Minecraft 服务器管理，<br>做到 <span class="accent-word">IDE 级</span>顺手。</h1>
 
-  <!-- ================= 04 下载 ================= -->
-  <section class="block dl" id="download">
-    <div class="wrap">
-      <h2>把服务器管理装回桌面。</h2>
-      <p>Meow Paw 正在活跃开发中，首个公开版本筹备中。现在关注，发布当天即可上手。</p>
-      <div class="dl-btns">
-        <a class="btn primary" href="#top">订阅发布通知（即将开放）</a>
-        <a class="btn ghost" href="#security">了解安全设计</a>
+          <p class="hero-sub">告别繁琐的 Web 面板部署、反向代理与证书续期。原生桌面客户端通过自建加密通道直连服务器轻量单进程 RMSC，开箱即享像本地软件一样跟手的运维体验。</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#early-access">
+              <span>获取早期版本</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#global-search">探索核心特性</a>
+          </div>
+        </div>
+
+        <div class="hero-stage stage-wrap">
+          <div class="ambient-glow" aria-hidden="true"></div>
+          <div class="showcase-bezel">
+            <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/HomePage.png" data-caption="Meow Paw 主工作台 — 实时系统状态与控制台一览" aria-label="放大查看 Meow Paw 主界面截图">
+              <img src="assets/HomePage.png" alt="Meow Paw 原生桌面客户端主界面截图" width="1924" height="1262">
+              <span class="zoom-badge" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+                点击放大预览
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="dl-meta mono">v1.0.0 · 开发中 · Windows / macOS / Linux</div>
-    </div>
-  </section>
+    </section>
+
+    <!-- ================= 3. GlobalSearch 全局搜索 ================= -->
+    <section class="section section-subtle" id="global-search">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="shortcut-pill">
+            <kbd class="kbd">Shift</kbd>
+            <span class="kbd-plus">+</span>
+            <kbd class="kbd">Shift</kbd>
+            <span class="shortcut-label">随处搜索</span>
+          </div>
+          <h2 class="section-title">双击 Shift，整个服务器触手可及。</h2>
+          <p class="section-desc">上百个插件配置、深层目录文件、常用命令——不用再层层点开文件夹或切回终端。呼出 GlobalSearch，毫秒级跨文本、文件与命令精准定位，右侧直出文件名与行号，下方分屏实时代码高亮预览。</p>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="ambient-glow" aria-hidden="true"></div>
+          <div class="showcase-bezel">
+            <div class="showcase-surface">
+              <video
+                class="managed-video"
+                autoplay
+                loop
+                muted
+                playsinline
+                preload="metadata"
+                poster="assets/GlobalSearch封面帧.png"
+                aria-label="GlobalSearch 双击 Shift 全局搜索实机演示">
+                <source src="assets/GlobalSearchShowcase.mp4" type="video/mp4">
+              </video>
+              <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gs-highlights">
+          <div class="gs-item">
+            <span class="gs-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <div>
+              <h3>全文内容定位到精确行号</h3>
+              <p>键入配置项或关键词，即时匹配所有配置文件与脚本内容，右侧直接标注文件名与准确行号。</p>
+            </div>
+          </div>
+
+          <div class="gs-item">
+            <span class="gs-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>跨目录文件秒级过滤</h3>
+              <p>在全部、文本、文件与命令维度间一键切换，不必记住嵌套目录层级即可直达目标。</p>
+            </div>
+          </div>
+
+          <div class="gs-item">
+            <span class="gs-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <div>
+              <h3>实时分屏语法高亮预览</h3>
+              <p>选中结果即刻在下方分屏展开高亮源码并聚焦到对应行，免去反复打开与关闭编辑窗口。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. 桌面级文件管理（FilePage） ================= -->
+    <section class="section section-white" id="file-transfer">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>桌面级文件传输</span>
+          </div>
+          <h2 class="section-title">像操作本地文件夹一样，管理远程服务器。</h2>
+          <p class="section-desc">彻底告别 Web 面板反人类的上传下载流程。直接从系统资源管理器把插件或整合包拖进窗口即刻上传，或把服务器大文件直接拖出到本地文件夹，内置独立传输队列全程可视。</p>
+        </div>
+
+        <div class="segment-bar">
+          <div class="segmented-control" role="tablist" aria-label="文件传输演示切换" data-tab-group="file-transfer">
+            <button class="seg-btn is-active" type="button" role="tab" id="tab-file-upload" aria-selected="true" aria-controls="panel-file-upload" data-tab-target="panel-file-upload">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>拖入即上传</span>
+            </button>
+            <button class="seg-btn" type="button" role="tab" id="tab-file-download" aria-selected="false" aria-controls="panel-file-download" data-tab-target="panel-file-download">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>拖出即下载</span>
+            </button>
+          </div>
+        </div>
+
+        <div data-panels-for="file-transfer">
+          <div class="tab-panel is-active" id="panel-file-upload" role="tabpanel" aria-labelledby="tab-file-upload">
+            <div class="showcase-bezel">
+              <div class="showcase-surface">
+                <video
+                  class="managed-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="assets/FilePage-Upload-封面帧.png"
+                  aria-label="拖入文件直接上传至服务器实机演示">
+                  <source src="assets/filepage-upload.mp4" type="video/mp4">
+                </video>
+                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+              </div>
+            </div>
+            <p class="stage-caption">直接从系统资源管理器拖入插件、配置或压缩包，独立传输队列实时追踪进度。</p>
+          </div>
+
+          <div class="tab-panel" id="panel-file-download" role="tabpanel" aria-labelledby="tab-file-download">
+            <div class="showcase-bezel">
+              <div class="showcase-surface">
+                <video
+                  class="managed-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="assets/FilePage-Download封面帧.png"
+                  aria-label="拖出远程文件直接下载至本地实机演示">
+                  <source src="assets/filepage-download.mp4" type="video/mp4">
+                </video>
+                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+              </div>
+            </div>
+            <p class="stage-caption">选中服务端文件直接拖出至桌面或本地目录，原生系统级拖拽体验无需浏览器中转。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. 性能剖析与区块体检（Performance & ChunkMap） ================= -->
+    <section class="section section-muted" id="performance">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>性能剖析与区块体检</span>
+          </div>
+          <h2 class="section-title">卡顿定位不再靠猜，一眼直达根因。</h2>
+          <p class="section-desc">从多维世界区块负载热图，到插件方法级 CPU 火焰图，再到 JVM 内存与硬件曲线——把深度诊断工具直接装进客户端。</p>
+        </div>
+
+        <div class="perf-tabs" role="tablist" aria-label="性能与区块功能切换" data-tab-group="performance">
+          <button class="perf-tab is-active" type="button" role="tab" id="tab-perf-chunk" aria-selected="true" aria-controls="panel-perf-chunk" data-tab-target="panel-perf-chunk">
+            <div class="perf-tab-head">
+              <span class="perf-tab-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                  <line x1="8" y1="2" x2="8" y2="18"></line>
+                  <line x1="16" y1="6" x2="16" y2="22"></line>
+                </svg>
+              </span>
+              <h3>区块统计与多维地图体检</h3>
+            </div>
+            <p>可视化俯瞰主世界、下界与末地的已加载区块，支持平滑缩放平移，悬停即时查看区块坐标、负载评分与实时实体分布，卡服时一眼锁定异常区块。</p>
+          </button>
+
+          <button class="perf-tab" type="button" role="tab" id="tab-perf-profiler" aria-selected="false" aria-controls="panel-perf-profiler" data-tab-target="panel-perf-profiler">
+            <div class="perf-tab-head">
+              <span class="perf-tab-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+              </span>
+              <h3>CPU 火焰图深度剖析（Profiler）</h3>
+            </div>
+            <p>内置火焰图与热点方法分析，无需借助第三方网页，直接在客户端内把卡顿元凶精准定位到具体插件与调用栈。</p>
+          </button>
+
+          <button class="perf-tab" type="button" role="tab" id="tab-perf-jvm" aria-selected="false" aria-controls="panel-perf-jvm" data-tab-target="panel-perf-jvm">
+            <div class="perf-tab-head">
+              <span class="perf-tab-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </span>
+              <h3>JVM 实时运行监控</h3>
+            </div>
+            <p>实时追踪内存分配、堆曲线、GC 状态与底层硬件资源占用，服务器健康状态尽收眼底。</p>
+          </button>
+        </div>
+
+        <div data-panels-for="performance">
+          <div class="tab-panel is-active" id="panel-perf-chunk" role="tabpanel" aria-labelledby="tab-perf-chunk">
+            <div class="showcase-bezel">
+              <div class="showcase-surface">
+                <video
+                  class="managed-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  preload="metadata"
+                  poster="assets/ChunkMap封面帧.png"
+                  aria-label="区块统计与多维地图体检实机演示">
+                  <source src="assets/chunkmap.mp4" type="video/mp4">
+                </video>
+                <button class="video-badge" type="button" data-video-toggle aria-label="暂停或播放演示视频">暂停演示</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-perf-profiler" role="tabpanel" aria-labelledby="tab-perf-profiler">
+            <div class="showcase-bezel">
+              <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/Profiler.png" data-caption="CPU 火焰图深度剖析 — 精准定位热点方法与插件调用栈" aria-label="放大查看 CPU 火焰图截图">
+                <img src="assets/Profiler.png" alt="Meow Paw CPU 火焰图性能剖析界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  点击放大预览
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="panel-perf-jvm" role="tabpanel" aria-labelledby="tab-perf-jvm">
+            <div class="showcase-bezel">
+              <div class="showcase-surface zoomable" role="button" tabindex="0" data-lightbox="assets/PerformancePage-JVM.png" data-caption="JVM 实时运行监控 — 堆内存曲线、GC 状态与系统硬件指标" aria-label="放大查看 JVM 实时监控截图">
+                <img src="assets/PerformancePage-JVM.png" alt="Meow Paw JVM 实时运行监控界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    <line x1="11" y1="8" x2="11" y2="14"></line>
+                    <line x1="8" y1="11" x2="14" y2="11"></line>
+                  </svg>
+                  点击放大预览
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. 插件生态、可视化配置与自动化 ================= -->
+    <section class="section section-white" id="ecosystem">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>生态、配置与自动化</span>
+          </div>
+          <h2 class="section-title">理清插件脉络，告别繁琐手改。</h2>
+          <p class="section-desc">从扩展启停、依赖图谱解析到可视化表单与积木脚本，把日常重复且容易出错的配置工作变得清晰直观。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <div class="card-frame">
+              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/ExtensionManage.png" data-caption="插件与 Mod 集中管理 — 状态、版本与启停一目了然" aria-label="放大查看插件与 Mod 集中管理截图">
+                <img src="assets/ExtensionManage.png" alt="Meow Paw 插件与 Mod 集中管理界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>插件与 Mod 集中管理</h3>
+              <p>统一管理服务端所有扩展，状态、版本与启停一目了然。</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="card-frame">
+              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/全局依赖分析.png" data-caption="全局依赖关系图谱 — 自动解析扩展依赖网络与缺失前置" aria-label="放大查看全局依赖关系图谱截图">
+                <img src="assets/全局依赖分析.png" alt="Meow Paw 全局依赖关系图谱界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>全局依赖关系图谱</h3>
+              <p>自动解析并可视化呈现插件/Mod 之间的依赖网络，前置缺失或循环依赖一眼看穿。</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="card-frame">
+              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/友好的serverproperties配置.png" data-caption="友好的可视化配置表单 — server.properties 带注释直观编辑" aria-label="放大查看可视化配置表单截图">
+                <img src="assets/友好的serverproperties配置.png" alt="Meow Paw 友好的 server.properties 可视化配置界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>友好的可视化配置表单</h3>
+              <p>把密密麻麻的 <code class="inline-code">server.properties</code> 变成清爽直观的带注释表单，告别手改出错。</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="card-frame">
+              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/积木化脚本.png" data-caption="积木式可视化脚本（实验性） — 拖拽编排服务器自动化规则" aria-label="放大查看积木式可视化脚本截图">
+                <img src="assets/积木化脚本.png" alt="Meow Paw 积木式可视化脚本界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>积木式可视化脚本</h3>
+                <span class="tag-exp">实验性</span>
+              </div>
+              <p>通过拖拽事件与逻辑积木编排服务器自动化规则，配合定时任务与 Webhook 联动，让服务器自己干活。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. 全量日志流与树状权限体系 ================= -->
+    <section class="section section-subtle" id="ops">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>审计追溯与团队协作</span>
+          </div>
+          <h2 class="section-title">全量日志有迹可循，多人协作边界清晰。</h2>
+          <p class="section-desc">无论是追踪具体到服务器刻度线的运行事件，还是为管理团队分配最小权限边界，核心运维能力开箱即备。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <div class="card-frame">
+              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/日志流.png" data-caption="实时结构化日志流 — 多维回溯检索并精确到服务器 Tick#" aria-label="放大查看实时结构化日志流截图">
+                <img src="assets/日志流.png" alt="Meow Paw 实时结构化日志流界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>实时结构化日志流</h3>
+              <p>实时推送与多维条件回溯检索结合，事件时间精确到服务器 <code class="inline-code">Tick#</code>，一切操作有迹可循。</p>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="card-frame">
+              <div class="card-media zoomable" role="button" tabindex="0" data-lightbox="assets/PermissionManage.png" data-caption="树状权限下放与多人协作 — 逐级授予权限，清晰划分运维边界" aria-label="放大查看树状权限管理截图">
+                <img src="assets/PermissionManage.png" alt="Meow Paw 树状权限下放与管理界面截图" width="1924" height="1262" loading="lazy">
+                <span class="zoom-badge" aria-hidden="true">放大查看</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>树状权限下放与多人协作</h3>
+              <p>权限以树状结构逐级分配，子管理员只能获得上级授予的权限范围，清晰划分团队运维边界。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pills-strip" aria-label="更多内置工作台能力">
+          <span class="pills-label">同样内置于工作台</span>
+          <div class="pills-list">
+            <span class="feature-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+              独立加密控制台
+            </span>
+            <span class="feature-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              </svg>
+              内置 MySQL 数据库管理
+            </span>
+            <span class="feature-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              一键快照与回滚备份
+            </span>
+            <span class="feature-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              实时玩家与经济洞察
+            </span>
+            <span class="feature-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              定时任务与 Webhook 联动
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. 架构对比与零信任安全 ================= -->
+    <section class="section section-muted" id="security">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            <span>原生架构与零信任安全</span>
+          </div>
+          <h2 class="section-title">去掉中间层，安全与轻量化一步到位。</h2>
+          <p class="section-desc">不在服务器上额外堆叠 Web 服务与数据库，也不把连接安全外包给第三方证书体系——你的桌面客户端与 RMSC 单进程直接建立端到端加密连接。</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-card">
+            <span class="arch-badge">TRADITIONAL WEB PANEL</span>
+            <h3>传统 Web 面板</h3>
+            <div class="arch-flow">浏览器 → HTTPS → <strong>面板服务 + 数据库</strong> → 服务器进程</div>
+            <ul class="arch-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                <span>需长期部署与维护 Web 面板服务、后端数据库及运行环境</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                <span>反向代理、开放端口与 SSL 证书续期带来持续运维负担</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+                <span>受限于浏览器沙盒，文件拖拽、快捷键与大数据量渲染体验受掣肘</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="arch-card is-highlight">
+            <span class="arch-badge">MEOW PAW · NATIVE ARCHITECTURE</span>
+            <h3>Meow Paw</h3>
+            <div class="arch-flow">原生桌面客户端 → <span class="flow-enc">端到端加密通道</span> → <strong>RMSC 单进程</strong> → 服务器进程</div>
+            <ul class="arch-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>零面板、零附加数据库，服务端仅需运行轻量单进程 RMSC</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>零 SSL 证书依赖，端到端加密能力内建于客户端与服务端直连通道</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>原生桌面端响应速度，支持系统级文件双向拖拽与全局快捷键</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="trust-block">
+          <div class="trust-grid">
+            <div class="trust-card">
+              <div class="trust-top">
+                <span class="trust-num">01</span>
+                <span class="trust-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+              </div>
+              <h3>密码不出本机</h3>
+              <p>密码仅在本地参与运算，网络全程不可见。</p>
+            </div>
+
+            <div class="trust-card">
+              <div class="trust-top">
+                <span class="trust-num">02</span>
+                <span class="trust-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                </span>
+              </div>
+              <h3>密钥定时轮换</h3>
+              <p>会话密钥周期性动态刷新，旧密钥迅速失效。</p>
+            </div>
+
+            <div class="trust-card">
+              <div class="trust-top">
+                <span class="trust-num">03</span>
+                <span class="trust-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <polyline points="9 12 11 14 15 10"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <h3>双向身份核验</h3>
+              <p>连接建立时客户端与服务端互相核验身份，杜绝中间人冒充。</p>
+            </div>
+
+            <div class="trust-card">
+              <div class="trust-top">
+                <span class="trust-num">04</span>
+                <span class="trust-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <polyline points="9 15 11 17 15 13"></polyline>
+                  </svg>
+                </span>
+              </div>
+              <h3>逐包防篡改封条</h3>
+              <p>每条消息携带完整性与顺序校验，拒绝篡改与重放。</p>
+            </div>
+          </div>
+          <p class="trust-footnote">以上为设计理念概览，底层加密协议与实现细节不予公开。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. 底部行动号召 ================= -->
+    <section class="cta-section" id="early-access">
+      <div class="container">
+        <h2 class="cta-title">把服务器管理装回桌面。</h2>
+        <p class="cta-sub">面向 Windows / macOS / Linux 的原生桌面客户端，首个公开测试版本筹备中。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" type="button" id="earlyAccessBtn">获取早期版本</button>
+          <a class="btn btn-secondary" href="#security">查看安全架构</a>
+        </div>
+        <div class="cta-platforms" aria-label="支持平台">
+          <span>Windows</span>
+          <span aria-hidden="true">·</span>
+          <span>macOS</span>
+          <span aria-hidden="true">·</span>
+          <span>Linux</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- ================= 页脚 ================= -->
-  <footer>
-    <div class="wrap foot-in">
-      <img src="MeowPawLogo.png" alt="Meow Paw Logo">
-      <b>Meow Paw</b><span class="sep">·</span><span>© 2026 ctimetbukii</span><span
-        class="sep">·</span><span>独立开发</span>
-      <span class="meow"><b>喵。</b></span>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="MeowPawLogo.png" alt="Meow Paw Logo">
+        <strong>Meow Paw</strong>
+        <span class="footer-sep">·</span>
+        <span>© 2026 ctimetbukii</span>
+        <span class="footer-sep">·</span>
+        <span>独立开发</span>
+      </div>
+      <span class="footer-meow">喵。</span>
     </div>
   </footer>
 
+  <!-- ================= 灯箱大图预览 ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图大图预览" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-img-wrap">
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+      </div>
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <div class="lightbox-controls">
+          <button class="lb-btn" type="button" id="lbPrev" aria-label="上一张截图">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button class="lb-btn" type="button" id="lbNext" aria-label="下一张截图">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <button class="lb-btn" type="button" id="lbClose" aria-label="关闭大图预览">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 早期版本说明弹窗 ================= -->
+  <div class="modal-backdrop" id="earlyModal" role="dialog" aria-modal="true" aria-labelledby="earlyModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-brand" id="earlyModalTitle">
+          <img src="MeowPawLogo.png" alt="">
+          <span>Meow Paw 早期测试版本</span>
+        </div>
+        <button class="modal-close" type="button" id="earlyModalClose" aria-label="关闭弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Meow Paw 首个公开测试版本正在收尾打磨中，将同步提供原生桌面客户端与服务端单进程 RMSC 安装包。发布后将直接在 meowpaw.site 开放下载。</p>
+        <div class="modal-meta">目标平台：Windows / macOS / Linux</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary btn-sm" type="button" id="earlyModalConfirm">我知道了</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    /* Hero 打字效果：像终端一样敲出 "Meow Paw" */
     (function () {
-      var text = "Meow Paw", el = document.getElementById("tw");
-      if (!el) return;
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        el.textContent = text; return;
+      "use strict";
+
+      var prefersReducedMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- 1. 移动端导航抽屉 ---------- */
+      var menuToggle = document.getElementById("menuToggle");
+      var mobileDrawer = document.getElementById("mobileDrawer");
+
+      function setDrawerOpen(open) {
+        if (!menuToggle || !mobileDrawer) return;
+        mobileDrawer.classList.toggle("is-open", open);
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        menuToggle.setAttribute("aria-expanded", String(open));
       }
-      var i = 0;
-      function tick() {
-        if (i <= text.length) {
-          el.textContent = text.slice(0, i++);
-          var ch = text[i - 2];
-          setTimeout(tick, ch === " " ? 240 : 120 + Math.random() * 90);
-        } else {
-          document.getElementById("caret").remove();
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener("click", function () {
+          setDrawerOpen(!mobileDrawer.classList.contains("is-open"));
+        });
+        mobileDrawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setDrawerOpen(false);
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 900) setDrawerOpen(false);
+        });
+      }
+
+      /* ---------- 2. 视频视口自动播放与手动控制 ---------- */
+      var videos = Array.prototype.slice.call(document.querySelectorAll("video.managed-video"));
+
+      function isVideoPanelVisible(video) {
+        var panel = video.closest(".tab-panel");
+        return !panel || panel.classList.contains("is-active");
+      }
+
+      function updateVideoButton(video) {
+        var surface = video.closest(".showcase-surface");
+        if (!surface) return;
+        var btn = surface.querySelector("[data-video-toggle]");
+        if (!btn) return;
+        var paused = video.paused;
+        btn.textContent = paused ? "播放演示" : "暂停演示";
+        btn.setAttribute("data-paused", String(paused));
+      }
+
+      function safePlay(video) {
+        if (!video) return;
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {
+            updateVideoButton(video);
+          });
         }
       }
-      setTimeout(tick, 500);
+
+      videos.forEach(function (video) {
+        if (prefersReducedMotion) {
+          video.removeAttribute("autoplay");
+          video.pause();
+        }
+
+        video.addEventListener("play", function () { updateVideoButton(video); });
+        video.addEventListener("pause", function () { updateVideoButton(video); });
+
+        var surface = video.closest(".showcase-surface");
+        var toggleBtn = surface ? surface.querySelector("[data-video-toggle]") : null;
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", function () {
+            if (video.paused) {
+              video.dataset.userPaused = "false";
+              safePlay(video);
+            } else {
+              video.dataset.userPaused = "true";
+              video.pause();
+            }
+          });
+        }
+        updateVideoButton(video);
+      });
+
+      if ("IntersectionObserver" in window && !prefersReducedMotion) {
+        var videoObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            var video = entry.target;
+            video.dataset.inView = String(entry.isIntersecting);
+            if (entry.isIntersecting && isVideoPanelVisible(video) && video.dataset.userPaused !== "true") {
+              safePlay(video);
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.25 });
+
+        videos.forEach(function (video) {
+          videoObserver.observe(video);
+        });
+      }
+
+      /* ---------- 3. 交互 Tab 切换（文件传输 & 性能剖析） ---------- */
+      var tabGroups = document.querySelectorAll("[data-tab-group]");
+      tabGroups.forEach(function (group) {
+        var groupName = group.getAttribute("data-tab-group");
+        var tabs = Array.prototype.slice.call(group.querySelectorAll("[data-tab-target]"));
+        var panelContainer = document.querySelector('[data-panels-for="' + groupName + '"]');
+        if (!panelContainer) return;
+        var panels = Array.prototype.slice.call(panelContainer.querySelectorAll(".tab-panel"));
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var targetId = tab.getAttribute("data-tab-target");
+
+            tabs.forEach(function (t) {
+              var active = t === tab;
+              t.classList.toggle("is-active", active);
+              t.setAttribute("aria-selected", String(active));
+            });
+
+            panels.forEach(function (panel) {
+              var active = panel.id === targetId;
+              panel.classList.toggle("is-active", active);
+
+              var vid = panel.querySelector("video.managed-video");
+              if (!vid) return;
+              if (active) {
+                vid.currentTime = 0;
+                vid.dataset.userPaused = "false";
+                if (!prefersReducedMotion) {
+                  safePlay(vid);
+                }
+              } else {
+                vid.pause();
+              }
+            });
+          });
+        });
+      });
+
+      /* ---------- 4. 导航滚动高亮 ---------- */
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+      var sectionMap = navLinks.map(function (link) {
+        var id = link.getAttribute("href").slice(1);
+        return { link: link, section: document.getElementById(id) };
+      }).filter(function (item) { return Boolean(item.section); });
+
+      if ("IntersectionObserver" in window && sectionMap.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            sectionMap.forEach(function (item) {
+              item.link.classList.toggle("is-active", item.section === entry.target);
+            });
+          });
+        }, { rootMargin: "-25% 0px -60% 0px", threshold: 0 });
+
+        sectionMap.forEach(function (item) {
+          navObserver.observe(item.section);
+        });
+      }
+
+      /* ---------- 5. 灯箱大图预览（Lightbox） ---------- */
+      var lightbox = document.getElementById("lightbox");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxCaption = document.getElementById("lightboxCaption");
+      var lbPrev = document.getElementById("lbPrev");
+      var lbNext = document.getElementById("lbNext");
+      var lbClose = document.getElementById("lbClose");
+      var zoomTriggers = Array.prototype.slice.call(document.querySelectorAll("[data-lightbox]"));
+      var currentZoomIndex = -1;
+      var lastFocusedEl = null;
+
+      function renderLightbox(index) {
+        if (!zoomTriggers.length) return;
+        currentZoomIndex = (index + zoomTriggers.length) % zoomTriggers.length;
+        var el = zoomTriggers[currentZoomIndex];
+        var src = el.getAttribute("data-lightbox");
+        var caption = el.getAttribute("data-caption") || "";
+        lightboxImg.src = src;
+        lightboxImg.alt = caption;
+        lightboxCaption.textContent = caption;
+      }
+
+      function openLightbox(index) {
+        lastFocusedEl = document.activeElement;
+        renderLightbox(index);
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!lightbox.classList.contains("is-open")) return;
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+          lastFocusedEl.focus();
+        }
+      }
+
+      zoomTriggers.forEach(function (el, idx) {
+        el.addEventListener("click", function () {
+          openLightbox(idx);
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      if (lbPrev) lbPrev.addEventListener("click", function () { renderLightbox(currentZoomIndex - 1); });
+      if (lbNext) lbNext.addEventListener("click", function () { renderLightbox(currentZoomIndex + 1); });
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+
+      /* ---------- 6. 早期版本弹窗 ---------- */
+      var earlyModal = document.getElementById("earlyModal");
+      var earlyBtn = document.getElementById("earlyAccessBtn");
+      var earlyClose = document.getElementById("earlyModalClose");
+      var earlyConfirm = document.getElementById("earlyModalConfirm");
+
+      function openEarlyModal() {
+        lastFocusedEl = document.activeElement;
+        earlyModal.classList.add("is-open");
+        earlyModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        earlyConfirm.focus();
+      }
+
+      function closeEarlyModal() {
+        if (!earlyModal.classList.contains("is-open")) return;
+        earlyModal.classList.remove("is-open");
+        earlyModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+          lastFocusedEl.focus();
+        }
+      }
+
+      if (earlyBtn) earlyBtn.addEventListener("click", openEarlyModal);
+      if (earlyClose) earlyClose.addEventListener("click", closeEarlyModal);
+      if (earlyConfirm) earlyConfirm.addEventListener("click", closeEarlyModal);
+      if (earlyModal) {
+        earlyModal.addEventListener("click", function (e) {
+          if (e.target === earlyModal) closeEarlyModal();
+        });
+      }
+
+      /* ---------- 7. 键盘快捷键 ---------- */
+      document.addEventListener("keydown", function (e) {
+        if (lightbox.classList.contains("is-open")) {
+          if (e.key === "Escape") closeLightbox();
+          if (e.key === "ArrowLeft") renderLightbox(currentZoomIndex - 1);
+          if (e.key === "ArrowRight") renderLightbox(currentZoomIndex + 1);
+          return;
+        }
+        if (earlyModal.classList.contains("is-open") && e.key === "Escape") {
+          closeEarlyModal();
+          return;
+        }
+        if (mobileDrawer && mobileDrawer.classList.contains("is-open") && e.key === "Escape") {
+          setDrawerOpen(false);
+        }
+      });
     })();
   </script>
-
 </body>
 
 </html>
