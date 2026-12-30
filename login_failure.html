@@ -156,7 +156,9 @@
       const errDescription = params.get('errDescription');
 
       const errDescriptionElement = document.getElementById('err-description');
-      errDescriptionElement.innerHTML = errDescription;
+      if (errDescriptionElement) {
+        errDescriptionElement.textContent = errDescription || '';
+      }
   </script>
 </body>
 
